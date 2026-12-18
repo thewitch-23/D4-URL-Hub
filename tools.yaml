@@ -1,0 +1,1296 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  D4 URL Hub: tool list
+#
+#  TO ADD A TOOL: copy this block to the end of the file (or anywhere; the site
+#  sorts it for you), fill it in, and commit. The site rebuilds in ~1 minute.
+#
+#  - name: Tool Name
+#    url: https://github.com/owner/repo
+#    description: One or two sentences on what it does.
+#    platforms: [Windows]
+#    category: Parsing & Viewing
+#    tags: [Registry, NTFS]          # optional, any words that help search
+#
+#  platforms  (where the evidence comes from; pick one or more):
+#    Windows, macOS, Linux, iOS, Android, Cloud, Web, Other devices, Any
+#
+#  category   (what the tool does; pick exactly one):
+#    Acquisition, Parsing & Viewing, Analysis, Decryption & Cracking,
+#    Utilities, Online & Reference
+#
+#  Tips
+#  - Indent with spaces, never tabs. Keep the "- " before name.
+#  - If a description contains a colon followed by a space (": "), wrap it in
+#    double quotes: description: "Like this: see?"
+#  - A mistake won't break the live site. The build checks the file first and
+#    tells you exactly which line is wrong.
+# ─────────────────────────────────────────────────────────────────────────────
+
+- name: 4n6-App-Finder
+  url: https://4n6appfinder.habben.net/
+  description: Web app built to allow digital forensic professionals to search for the forensic tools that will parse artifacts from various apps.
+  platforms: [iOS, Android]
+  category: Online & Reference
+  tags: [App artifacts]
+
+- name: AcquirePi
+  url: https://github.com/plonxyz/acquirepi
+  description: Forensic disk imaging and iOS extraction system for Raspberry Pi.
+  platforms: [Any, iOS]
+  category: Acquisition
+  tags: [Raspberry Pi, Disk imaging]
+
+- name: ALEAPP
+  url: https://github.com/abrignoni/ALEAPP
+  description: Android Logs Events And Protobuf Parser
+  platforms: [Android]
+  category: Parsing & Viewing
+  tags: [LEAPP]
+
+- name: ALEX
+  url: https://github.com/prosch88/ALEX
+  description: "Extract files from ADB devices on Windows, Linux and MacOS. Mostly a wrapper for adbutils."
+  platforms: [Android]
+  category: Acquisition
+  tags: [ADB]
+
+- name: ALFA
+  url: https://github.com/invictus-ir/ALFA
+  description: Automated Audit Log Forensic Analysis for Google Workspace. You can use this tool to acquire all Google Workspace audit logs and to perform automated forensic analysis on the audit logs using statistics and the MITRE ATT&CK Cloud Framework.
+  platforms: [Cloud]
+  category: Analysis
+  tags: [Google Workspace, Audit logs]
+
+- name: Andriller
+  url: https://github.com/den4uk/andriller
+  description: "Software utility with a collection of forensic tools for smartphones. It performs read-only, forensically sound, non-destructive acquisition from Android devices."
+  platforms: [Android]
+  category: Acquisition
+
+- name: Android Triage
+  url: https://github.com/RealityNet/android_triage
+  description: Bash script to extract data from an Android device.
+  platforms: [Android]
+  category: Acquisition
+  tags: [ADB, Triage]
+
+- name: APOLLO
+  url: https://github.com/mac4n6/APOLLO
+  description: Apple Pattern of Life Lazy Output'er (APOLLO)
+  platforms: [iOS, macOS]
+  category: Analysis
+  tags: [Pattern of life]
+
+- name: Arc2Lite
+  url: https://github.com/stark4n6/Arc2Lite
+  description: A simple script to read the contents of a zip/tar/folder and extract metadata.
+  platforms: [Any]
+  category: Utilities
+  tags: [Archives, Metadata]
+
+- name: Arsenic Mobile Triage Tool
+  url: https://northloopconsulting.com/products
+  description: Arsenic was built for investigators that need quick results for basic investigative questions with features that were chosen based on a lot of on-scene forensic work. The release includes iOS extraction and processing tools with speed driving the design.
+  platforms: [iOS]
+  category: Acquisition
+  tags: [Triage]
+
+- name: ArtEx
+  url: https://doubleblak.com/app.php?id=ArtEx2
+  description: "ArtEx is a free tool for iOS forensics verification, validation, reporting, and research."
+  platforms: [iOS]
+  category: Analysis
+  tags: [Validation]
+
+- name: ASP (App Store Package) Search
+  url: https://github.com/stark4n6/asp-search
+  description: "Asp is a type of snake but also stands for App Store Package [Search]. It's written in Python (naturally) and is a full fledged GUI tool that can query the Apple app store for information about different apps. You can provide either the bundle ID or the Adam ID (or lists of each as well) and will spit out venomous output in the form of a text file, a SQLite database, or both if you so choose. You can also have it just print to console too."
+  platforms: [iOS]
+  category: Utilities
+  tags: [App Store]
+
+- name: AutoExtension
+  url: https://github.com/northloopforensics/AutoExtension/
+  description: AutoExtension will iterate through a provided folder and add missing file extensions by checking extension-less files for their mime types.
+  platforms: [Any]
+  category: Utilities
+  tags: [File signatures]
+
+- name: AutoMacTC
+  url: https://github.com/CrowdStrike/automactc
+  description: "This is a modular forensic triage collection framework designed to access various forensic artifacts on macOS, parse them, and present them in formats viable for analysis. The output may provide valuable insights for incident response in a macOS environment. Automactc can be run against a live system or dead disk (as a mounted volume.)"
+  platforms: [macOS]
+  category: Acquisition
+  tags: [Triage]
+
+- name: Avilla Forensics
+  url: https://github.com/AvillaDaniel/AvillaForensics
+  description: "Avilla Forensics is a free mobile forensic tool. The tool is highly versatile, enabling direct interaction with mobile devices through the Android Debug Bridge (ADB) interface"
+  platforms: [Android]
+  category: Acquisition
+
+- name: AWS Examiner
+  url: https://github.com/dlcowen/AWSExaminer
+  description: "A Python-based GUI tool for enumerating and analyzing AWS resources across multiple accounts and regions. This tool helps security professionals, incident responders, and cloud administrators quickly gather and analyze AWS resource information across an entire AWS Organization."
+  platforms: [Cloud]
+  category: Analysis
+  tags: [AWS]
+
+- name: Azure Flow Log Scripts
+  url: https://tools.netsa.cert.org/script-azure-flow-logs/index.html
+  description: "This is a collection of scripts for working with Azure flow logs. Currently includes a script that restructures the deeply nested, event-driven JSON Azure NSG logs into a more analyst-friendly mode (eliminate fixed-value, redudant, and structural fields, flatten structure, and unpack composite fields). The script is structured as three successive transformations on the data: flattening, simplifying, and consolidating. The flattening transform collapses unnecessary nesting, making access to fields more direct during an analysis. The simplifying transform removes fields irrelevant to cybersecurity or that are redundant. This transform reduces the processing and storage requirements associated with the data."
+  platforms: [Cloud]
+  category: Parsing & Viewing
+  tags: [Azure, Network]
+
+- name: Backup2FS
+  url: https://github.com/eichbaumj/Python/tree/master/Backup2FS
+  description: "Backup2FS was created to simplify forensic analysis by allowing you to view the backup as a normalized file system instead of navigating complex domains. I'm sharing this in case anyone else is looking for a tool with this functionality—ideal for iOS backup analysis, digital forensics, and mobile artifact investigation."
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [iTunes backup]
+
+- name: Bitlocker_Key_Finder
+  url: https://github.com/northloopforensics/Bitlocker_Key_Finder
+  description: Search datasets for Bitlocker recovery files and triage live systems for Bitlocker keys.
+  platforms: [Windows]
+  category: Decryption & Cracking
+  tags: [BitLocker]
+
+- name: BloodHound
+  url: https://github.com/SpecterOps/BloodHound-Legacy
+  description: BloodHound uses graph theory to reveal the hidden and often unintended relationships within an Active Directory or Azure environment.
+  platforms: [Cloud, Windows]
+  category: Analysis
+  tags: [Active Directory, Azure, Entra ID]
+
+- name: Browser History Capturer
+  url: https://www.foxtonforensics.com/browser-history-capturer/
+  description: "Browser History Capturer allows you to easily capture web browser history from a Windows computer. The tool can be run from a USB dongle or via a Remote Desktop connection to capture history from Chrome, Edge, Firefox and Internet Explorer web browsers. The history files are copied to the chosen destination in their original format, allowing them to be analysed later using your tool of choice."
+  platforms: [Web]
+  category: Acquisition
+  tags: [Browser]
+
+- name: Browser History Viewer
+  url: https://www.foxtonforensics.com/browser-history-viewer/
+  description: Browser History Viewer allows you to easily view internet history from the main desktop web browsers.
+  platforms: [Web]
+  category: Parsing & Viewing
+  tags: [Browser]
+
+- name: Browser-Reviewer
+  url: https://github.com/gustavoparedes/Browser-Reviewer
+  description: "Browser Reviewer is a portable forensic tool for analyzing user activity in Firefox and Chrome-based browsers. It extracts and displays browsing history, downloads, bookmarks, and autofill data. The tool allows analysts to tag, comment, and export reports in PDF."
+  platforms: [Web]
+  category: Parsing & Viewing
+  tags: [Browser, Chrome, Firefox]
+
+- name: Bulk Extractor
+  url: https://github.com/simsong/bulk_extractor
+  description: "Forensics tool that scans a disk image, a file, or a directory of files and extracts useful information without parsing the file system or file system structures. The results can be easily inspected, parsed, or processed with automated tools."
+  platforms: [Any]
+  category: Analysis
+  tags: [Carving, Disk images]
+
+- name: Bundle ID Finder
+  url: https://offcornerdev.com/bundleid.html
+  description: "This site will help you find Bundle-Ids quickly. Enter the app name in the search field and copy the bundle-id by clicking on it!"
+  platforms: [iOS]
+  category: Online & Reference
+  tags: [App Store]
+
+- name: Bundle ID Lookup
+  url: https://github.com/pug4N6/bundleID_lookup
+  description: "A Python script to query http://itunes.apple.com for info related to an app bundleID."
+  platforms: [iOS]
+  category: Utilities
+  tags: [App Store]
+
+- name: Cazadora
+  url: https://github.com/HuskyHacks/cazadora
+  description: Simple hunting script for suspicious Microsoft M365 OAuth Apps. Enumerate the user's tenant and collect the the tenant's applications and service principals.
+  platforms: [Cloud]
+  category: Analysis
+  tags: [M365, Entra ID, OAuth]
+
+- name: ccl-segb
+  url: https://github.com/cclgroupltd/ccl-segb
+  description: Python modules for parsing SEGB (v1 and v2) files ('Biome') and a generic module to automatically determine which to parse based on it's header.
+  platforms: [iOS, macOS]
+  category: Parsing & Viewing
+  tags: [SEGB, Biome]
+
+- name: Chainbreaker
+  url: https://github.com/n0fate/chainbreaker
+  description: "Chainbreaker can be used to extract the following types of information from an OSX keychain in a forensically sound manner: Hashed Keychain password (suitable for cracking with hashcat or John the Ripper), Internet Passwords, Generic Passwords, Private Keys, Public Keys, X509 Certificates, Secure Notes, Appleshare Passwords."
+  platforms: [macOS]
+  category: Decryption & Cracking
+  tags: [Keychain, Passwords]
+
+- name: Chainsaw
+  url: https://github.com/WithSecureLabs/chainsaw
+  description: "Chainsaw provides a powerful 'first-response' capability to quickly identify threats within Windows forensic artefacts such as Event Logs and the MFT file. Chainsaw offers a generic and fast method of searching through event logs for keywords, and by identifying threats using built-in support for Sigma detection rules, and via custom Chainsaw detection rules."
+  platforms: [Windows]
+  category: Analysis
+  tags: [Event logs, Sigma]
+
+- name: chat-capture-to-html
+  url: https://github.com/Gear-I/chat-capture-to-html
+  description: "Turns a UFADE Chat capture folder into a readable chat HTML report. OCRs each screenshot, merges overlapping shots, works out the sender from bubble side and colour, and links every message back to its source screenshot and SHA-256 hash."
+  platforms: [iOS, Android]
+  category: Utilities
+  tags: [Messages, OCR, Reporting]
+
+- name: ChatGPT-Parser-Script
+  url: https://github.com/northloopforensics/ChatGPT-Parser-Script
+  description: This tool extracts and analyzes conversation data from ChatGPT iOS application backups. It parses the complex tree-based JSON storage format used by the ChatGPT mobile app and generates a comprehensive forensic report suitable for digital investigations.
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [ChatGPT, AI apps]
+
+- name: Ciphey
+  url: https://github.com/Ciphey/Ciphey
+  description: "Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes"
+  platforms: [Any]
+  category: Decryption & Cracking
+  tags: [Encoding]
+
+- name: Collect-LinuxMemoryDump
+  url: https://github.com/LETHAL-FORENSICS/Collect-LinuxMemoryDump
+  description: Collect-LinuxMemoryDump - Linux Memory Acquisition for Digital Forensics and Incident Response (DFIR).
+  platforms: [Linux]
+  category: Acquisition
+  tags: [Memory]
+
+- name: Crow-Eye
+  url: https://github.com/Ghassan-elsman/Crow-Eye
+  description: "Crow Eye is a comprehensive Windows forensics tool designed to collect, parse, and analyze various Windows artifacts through a user-friendly GUI interface. The tool focuses on extracting key forensic evidence from Windows systems to support digital investigations and offers a Time Correlation Engine to timeline artifacts."
+  platforms: [Windows]
+  category: Analysis
+
+- name: CSV Splitter
+  url: https://github.com/dfirvault/CSV_Splitter/
+  description: "A fast, terminal-based Python tool to split large CSV files by file size (MB) or line count — with automatic file size tracking, progress bar, and post-split data integrity check."
+  platforms: [Any]
+  category: Utilities
+  tags: [CSV]
+
+- name: CyberChef
+  url: https://github.com/gchq/CyberChef
+  description: "The Cyber Swiss Army Knife - a web app for encryption, encoding, compression and data analysis"
+  platforms: [Any]
+  category: Utilities
+  tags: [Encoding]
+
+- name: CyberPipe
+  url: https://github.com/dwmetz/CyberPipe
+  description: An easy to use PowerShell script to collect memory and disk forensics for DFIR investigations.
+  platforms: [Windows]
+  category: Acquisition
+  tags: [Memory, Triage]
+
+- name: CyLR
+  url: https://github.com/orlikoski/CyLR
+  description: "The CyLR tool collects forensic artifacts from hosts with NTFS file systems quickly, securely and minimizes impact to the host. Similar to KAPE."
+  platforms: [Windows]
+  category: Acquisition
+  tags: [NTFS, Triage]
+
+- name: dbxCsvViewer
+  url: https://www.dbxforensics.com/Tools/Download
+  description: "dbxCsvViewer is a forensic-oriented application designed to quickly display CSV files in any format. It supports custom delimiters (single or multi-character), fixed-width files, and double-quoted fields. It offers fast data loading, column sorting, and direct export to Excel (.xlsx) format. Lightweight and versatile, it is ideal for forensic labs to efficiently analyze structured data."
+  platforms: [Any]
+  category: Utilities
+  tags: [CSV]
+
+- name: dbxMetadata
+  url: https://www.dbxforensics.com/Tools/Download
+  description: "dbxMetadata is an application designed for anyone who needs to thoroughly analyze files and their metadata. The program allows you to view detailed information not only about the file system—such as name, size, attributes, and creation/modification/access dates—but also about the internal metadata embedded in various file formats."
+  platforms: [Any]
+  category: Analysis
+  tags: [Metadata]
+
+- name: Dcode
+  url: https://www.digital-detective.net/dcode/
+  description: "DCode™ is a FREE forensic utility for converting data found on desktop and mobile devices into human-readable timestamps."
+  platforms: [Any]
+  category: Utilities
+  tags: [Timestamps]
+
+- name: DEPAD
+  url: https://github.com/northloopforensics/DEPAD
+  description: DEPAD is a tool intended to help investigators dealing with large data productions containing superfluous or padded data that prevents a review of files.
+  platforms: [Any]
+  category: Utilities
+  tags: [Productions, Deduplication]
+
+- name: Deserializer for Plists
+  url: https://github.com/ydkhatri/MacForensics/tree/master/Deserializer
+  description: "This converts an NSKeyedArchive (NSKA) plist into a normalized, unserialized one, that can be easily read."
+  platforms: [macOS, iOS]
+  category: Parsing & Viewing
+  tags: [Plist, NSKeyedArchiver]
+
+- name: Dex2jar
+  url: https://github.com/pxb1988/dex2jar
+  description: Tools to work with android .dex and java .class files
+  platforms: [Android]
+  category: Utilities
+  tags: [Reverse engineering]
+
+- name: DirListHash
+  url: https://github.com/stark4n6/DirListHash
+  description: "DirListHash is a simple Python script that takes a folder as input and traverses the folder and subfolders and files and creates a listing of all items with some metadata such as path, size, MAC timestamps. It also has the options to provide hash values for all, either SHA1, MD5 or both. For output options it currently supports CSV and SQLite."
+  platforms: [Any]
+  category: Utilities
+  tags: [Hashing, File listing]
+
+- name: DiscordChatExporterPlus
+  url: https://github.com/nulldg/DiscordChatExporterPlus
+  description: "Exports Discord chat logs to a file (HTML, TXT, CSV, or JSON)."
+  platforms: [Cloud]
+  category: Acquisition
+  tags: [Discord, Messages]
+
+- name: Dislocker
+  url: https://github.com/Aorimn/dislocker
+  description: FUSE driver to read/write Windows' BitLocker-ed volumes under Linux / Mac OSX.
+  platforms: [Windows]
+  category: Decryption & Cracking
+  tags: [BitLocker]
+
+- name: DLEAPP
+  url: https://github.com/abrignoni/DLEAPP
+  description: Desktop Logs Events And Protobuf Parser. A LEAPP for triaging desktop-application artifacts (Electron/Chromium)..
+  platforms: [Windows, macOS, Linux]
+  category: Parsing & Viewing
+  tags: [Electron, Chromium, Protobuf]
+
+- name: dumpit-linux
+  url: https://github.com/MagnetForensics/dumpit-linux
+  description: Memory acquisition for Linux that makes sense.
+  platforms: [Linux]
+  category: Acquisition
+  tags: [Memory]
+
+- name: Email Analyzer
+  url: https://github.com/keraattin/EmailAnalyzer
+  description: "With EmailAnalyzer you can analyze your suspicious emails. You can extract headers, links, and hashes from the .eml file and you can generate reports."
+  platforms: [Any]
+  category: Analysis
+  tags: [Email, Phishing]
+
+- name: Eric Zimmerman Tools
+  url: https://ericzimmerman.github.io/#!index.md
+  description: "Aggregation of powerful WindowsArtifact and Registry parsing utilities created by Eric Zimmerman. Includes Amcache, ShimCache, Regex, EVTx, Jump List, LNK, $MFT, $Boot, $J, $I30, $LogFile, Prefetch, RecentFileCache, VSC, Timeline parsers."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Registry, EZ Tools]
+
+- name: Everything
+  url: https://www.voidtools.com/downloads/
+  description: Everything is search engine that locates files and folders by filename instantly for Windows.
+  platforms: [Windows]
+  category: Utilities
+  tags: [File search]
+
+- name: ExifTool
+  url: https://exiftool.org/
+  description: "ExifTool is a platform-independent Perl library plus a command-line application for reading, writing and editing meta information in a wide variety of files. ExifTool supports many different metadata formats including EXIF, GPS, IPTC, XMP, JFIF, GeoTIFF, ICC Profile, Photoshop IRB, FlashPix, AFCP and ID3, Lyrics3, as well as the maker notes of many digital cameras by Canon, Casio, DJI, FLIR, FujiFilm, GE, GoPro, HP, JVC/Victor, Kodak, Leaf, Minolta/Konica-Minolta, Motorola, Nikon, Nintendo, Olympus/Epson, Panasonic/Leica, Pentax/Asahi, Phase One, Reconyx, Ricoh, Samsung, Sanyo, Sigma/Foveon and Sony."
+  platforms: [Any]
+  category: Parsing & Viewing
+  tags: [Metadata, EXIF]
+
+- name: Fetch
+  url: https://fetch-5-0.streamlit.app/
+  description: A web-based tool for investigators to generate maps and work with geo-location data.
+  platforms: [Any]
+  category: Online & Reference
+  tags: [Location, Maps]
+
+- name: "FEX Cloud Capture™"
+  url: https://getdataforensics.com/product/fex-cloud-capture/
+  description: "FEX Cloud Capture™ is a software tool for the acquisition of data stored on remote cloud servers. FEX Cloud Capture aids in maintaining the integrity and authenticity of the evidence, by collecting data in a forensically sound manner. Includes DropBox, Google Drive, OneDrive."
+  platforms: [Cloud]
+  category: Acquisition
+
+- name: FileList
+  url: https://www.jam-software.com/filelist
+  description: "FileList is a command-line utility that generates a CSV file listing the contents of a given directory. By default, the list includes the file name, size, and path, as well as the last-access, last-modified, and creation dates, etc. You can easily import all results to a spreadsheet or database."
+  platforms: [Windows]
+  category: Utilities
+  tags: [File listing]
+
+- name: Forensic Timeliner
+  url: https://github.com/acquiredsecurity/forensic-timeliner
+  description: "Forensic Timeliner is a PowerShell-based tool that automates the process of aggregating and formatting forensic artifact CSV data output from Chainsaw and KAPE / EZTools into a structured MINI Master Timeline and can output to CSV, JSON and XLSX."
+  platforms: [Windows]
+  category: Analysis
+  tags: [Timeline]
+
+- name: Forensic-Report-Suite
+  url: https://github.com/Hempiestad/Forensic-Report-Suite
+  description: "A forensic reporting suite that tracks cases, evidence, legal process, and court dates."
+  platforms: [Any]
+  category: Utilities
+  tags: [Case management, Reporting]
+
+- name: FQLite
+  url: https://github.com/pawlaszczyk/fqlite
+  description: Forensic SQLite Data Recovery Tool. A GUI tool to find and restore deleted records in SQlite databases. It therefore examines the database for entries marked as deleted.
+  platforms: [Any]
+  category: Parsing & Viewing
+  tags: [SQLite, Deleted data]
+
+- name: FSEventsParser
+  url: https://github.com/dlcowen/FSEventsParser
+  description: Parser for OSX/iOS FSEvents Logs.
+  platforms: [macOS, iOS]
+  category: Parsing & Viewing
+  tags: [FSEvents, Logs]
+
+- name: Fuji - Forensic Unattended Juicy Imaging
+  url: https://github.com/Lazza/Fuji
+  description: "Fuji is a free, open source software for performing forensic acquisition of Mac computers. It should work on any modern Intel or Apple Silicon device, as it leverages standard executables provided by macOS. Fuji performs a so-called live acquisition (the computer must be turned on) of logical nature, i.e. it includes only existing files. The software generates a DMG file that can be imported in several digital forensics programs."
+  platforms: [macOS]
+  category: Acquisition
+  tags: [Disk imaging]
+
+- name: GAM
+  url: https://github.com/GAM-team/GAM
+  description: GAM is a command line tool for Google Workspace admins to manage domain and user settings quickly and easily.
+  platforms: [Cloud]
+  category: Acquisition
+  tags: [Google Workspace]
+
+- name: Gmail URL Decoder
+  url: https://github.com/ArsenalRecon/GmailURLDecoder
+  description: "Gmail URL Decoder is an Open Source Python tool that can be used against plaintext or arbitrary raw data files in order to find, extract, and decode information from Gmail URLs related to both the new and legacy Gmail interfaces"
+  platforms: [Web]
+  category: Parsing & Viewing
+  tags: [Gmail, URLs]
+
+- name: gMetaDataParse
+  url: https://github.com/00010111/gMetaDataParse
+  description: Extracts information from metadata_sqlite_db and the corresponding content_cache folder. Both artifacts of Google Drive for Desktop
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Google Drive]
+
+- name: Google DriveFS Forensic Extractor & Metadata Exporter
+  url: https://github.com/bluecapesecurity/drivefs_forensic_extractor
+  description: This tool assists digital forensic practitioners in recovering evidence from Google Drive File Stream (DriveFS) client artifacts on Windows systems. It recovers locally-cached user files from the 'content_cache' folder and optionally parses metadata from the related 'metadata_sqlite_db' database (items table) into CSV format. Timestamps in the CSV are automatically converted to ISO 8601 UTC for easy timeline analysis.
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Google Drive]
+
+- name: Google Takeout Location Parser (GTL)
+  url: https://github.com/digitalsleuth/google-takeout-location
+  description: Python 3 script to parse Google Takeout Location JSON files into KML.
+  platforms: [Cloud]
+  category: Parsing & Viewing
+  tags: [Google Takeout, Location]
+
+- name: Hashcat
+  url: https://github.com/hashcat/hashcat
+  description: World's fastest and most advanced password recovery utility.
+  platforms: [Any]
+  category: Decryption & Cracking
+  tags: [Passwords]
+
+- name: "HEART: Health Events & Activity Reporting Tool"
+  url: https://github.com/MetadataForensics/HEART_by_Metadata_Forensics
+  description: This free tool parses Apple Health and Fitness Application data from Apple iPhone extractions in a forensic manner.
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [Health]
+
+- name: HexEdit
+  url: https://www.mitec.cz/hex.html
+  description: HexEdit is powerful hexadecimal editor.
+  platforms: [Any]
+  category: Utilities
+  tags: [Hex editor]
+
+- name: Hexordia Evanole
+  url: https://www.hexordia.com/evanolece
+  description: Evanole Community Edition acquires and parses real-time system traffic from iOS devices.
+  platforms: [iOS]
+  category: Acquisition
+  tags: [Network, Live response]
+
+- name: Hexordia Sysdiagnose Log Toolkit
+  url: https://www.hexordia.com/sysdiagnoselogtoolkitdownload
+  description: Free toolkit to manage and export logs from an iOS device.
+  platforms: [iOS]
+  category: Acquisition
+  tags: [Sysdiagnose, Logs]
+
+- name: Hexordia SysLog Monitoring Tool
+  url: https://www.hexordia.com/hexordia-syslog-monitoring-tool
+  description: Free tool to monitor Syslogs on iOS devices in real time.
+  platforms: [iOS]
+  category: Acquisition
+  tags: [Logs, Live response]
+
+- name: HFS Explorer
+  url: https://www.catacombae.org/hfsexplorer/
+  description: "HFSExplorer is an application that can read Mac-formatted hard disks and disk images. It can read the file systems HFS (Mac OS Standard), HFS+ (Mac OS Extended) and HFSX (Mac OS Extended with case sensitive file names)."
+  platforms: [macOS]
+  category: Parsing & Viewing
+  tags: [HFS+, File system]
+
+- name: Hindsight
+  url: https://github.com/obsidianforensics/hindsight
+  description: Hindsight is a free tool for analyzing web artifacts. It started with the browsing history of the Google Chrome web browser and has expanded to support other Chromium-based applications.
+  platforms: [Web]
+  category: Parsing & Viewing
+  tags: [Browser, Chrome]
+
+- name: iCatch
+  url: https://github.com/AXYS-Cyber/iCatch
+  description: A utility to process the iOS Cache.sqlite database and create a timelined KML map for use in Google Earth.
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [Location, SQLite]
+
+- name: iDescriptor
+  url: https://github.com/iDescriptor/iDescriptor
+  description: "A free, open-source, and cross-platform iDevice management tool."
+  platforms: [iOS]
+  category: Utilities
+  tags: [Device management]
+
+- name: iLEAPP
+  url: https://github.com/abrignoni/iLEAPP
+  description: "iOS Logs, Events, And Plist Parser."
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [LEAPP]
+
+- name: Imm2Virtual V. 2.0
+  url: https://github.com/nannib/Imm2Virtual
+  description: "This is a Windows 64 bit GUI for a procedure to virtualize your EWF(E01), DD (raw), AFF disk image file without converting it, directly with VirtualBox. It is forensically proof."
+  platforms: [Any]
+  category: Utilities
+  tags: [Virtualization, E01]
+
+- name: iOS_Sysdianose_forensic_scripts
+  url: https://github.com/cheeky4n6monkey/iOS_sysdiagnose_forensic_scripts
+  description: "Scripts to parse various iOS sysdiagnose logs. Based upon the forensic research of Mattia Epifani, Heather Mahalik and Cheeky4n6monkey."
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [Sysdiagnose, Logs]
+
+- name: IPED
+  url: https://github.com/sepinf-inc/IPED
+  description: "IPED Digital Forensic Tool. It is an open source software that can be used to process and analyze digital evidence, often seized at crime scenes by law enforcement or in a corporate investigation by private examiners."
+  platforms: [Any]
+  category: Analysis
+  tags: [Disk images]
+
+- name: iPhone Backup Extractor
+  url: https://reincubate.com/iphone-backup-extractor/
+  description: "Extract, transfer and recover messages, photos, contacts and more. Recover deleted content from iPhone backups and iCloud. Remove lost Screen Time passcodes and more."
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [iTunes backup]
+
+- name: iTunes Backup Explorer
+  url: https://github.com/MaxiHuHe04/iTunes-Backup-Explorer
+  description: A graphical tool that can extract and replace files from encrypted and non-encrypted iOS backups
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [iTunes backup]
+
+- name: KAPE
+  url: https://s3.amazonaws.com/cyb-us-prd-kape/kape.zip
+  description: "Kroll Artifact Parser and Extractor (KAPE) is primarily a triage program that will target a device or storage location, find the most forensically relevant artifacts (based on your needs), and parse them within a few minutes. Because of its speed, KAPE allows investigators to find and prioritize the more critical systems to their case. Additionally, KAPE can be used to collect the most critical artifacts prior to the start of the imaging process. While the imaging completes, the data generated by KAPE can be reviewed for leads, building timelines, etc."
+  platforms: [Windows]
+  category: Acquisition
+  tags: [Triage]
+
+- name: LAVA
+  url: https://www.leapps.org/releases#section-lava
+  description: "LAVA lets investigators and analysts browse and explore output reports generated by the *LEAPP family of forensic tools."
+  platforms: [Any]
+  category: Analysis
+  tags: [LEAPP]
+
+- name: LEAF
+  url: https://github.com/alex-cart/LEAF
+  description: "Linux Evidence Acquisition Framework (LEAF) acquires artifacts and evidence from Linux EXT4 systems, accepting user input to customize the functionality of the tool for easier scalability. Offering several modules and parameters as input, LEAF is able to use smart analysis to extract Linux artifacts and output to an ISO image file."
+  platforms: [Linux]
+  category: Acquisition
+  tags: [EXT4]
+
+- name: LogArchive Comparison Tool
+  url: https://github.com/Ankan-42/AUL_compare_logarchives
+  description: "This Python script allows you to analyze and compare multiple .logarchive files or compressed sysdiagnose archives from any Apple OS systems. It extracts key forensic metrics such as time span (TTL), file size, total events, and number of unique processes. It generates: CSV summary file & interactive HTML dashboard with bar charts."
+  platforms: [iOS]
+  category: Analysis
+  tags: [Unified logs, Sysdiagnose]
+
+- name: LogFileParser
+  url: https://github.com/jschicht/LogFileParser
+  description: "Parser for $LogFile on NTFS"
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [NTFS, "$LogFile"]
+
+- name: Lost Apples
+  url: https://github.com/joshuahickman1/Lost_Apples
+  description: A tool for parsing iOS FindMy network and Bluetooth tracker data on iOS devices.
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [FindMy, Bluetooth]
+
+- name: M365 UAL Parser
+  url: https://github.com/iandday/o365AuditParser
+  description: Process M365 Audit Logs into a useable form.
+  platforms: [Cloud]
+  category: Parsing & Viewing
+  tags: [M365, Audit logs]
+
+- name: ma2tl
+  url: https://github.com/mnrkbys/ma2tl
+  description: macOS forensic timeline generator using the analysis result DBs of mac_apt
+  platforms: [macOS]
+  category: Analysis
+  tags: [Timeline, mac_apt]
+
+- name: mac_apt
+  url: https://github.com/ydkhatri/mac_apt
+  description: mac_apt is a DFIR tool to process Mac computer full disk images (or live machines) and extract data/metadata useful for forensic investigation.
+  platforms: [macOS]
+  category: Parsing & Viewing
+  tags: [Disk images]
+
+- name: macOS Artifact Collector (macosac)
+  url: https://github.com/mnrkbys/macosac
+  description: "This is a DFIR tool for collecting artifact files on macOS. The 'Extended Attributes' of artifact files are collected too. Furthermore, this tool can collect artifacts in Time Machine backups as well as ones on the current disk. This tool does not provide features for analyzing artifacts, so you can analyze them with your favorite artifact analyzing tools.)"
+  platforms: [macOS]
+  category: Acquisition
+  tags: [Extended attributes]
+
+- name: MacOS Unified Log Extractor
+  url: https://marketplace.opentext.com/cybersecurity/content/macos-unified-log-extractor
+  description: "This Encase OpenText enScript application facilities easy extraction of the folders used to store MacOS unified logs, so they can be viewed on the examiner's Mac."
+  platforms: [macOS]
+  category: Acquisition
+  tags: [Unified logs, EnCase]
+
+- name: MacOS-Analyzer-Suite
+  url: https://github.com/LETHAL-FORENSICS/MacOS-Analyzer-Suite
+  description: A collection of PowerShell scripts for analyzing macOS Forensic Artifacts.
+  platforms: [macOS]
+  category: Analysis
+  tags: [PowerShell]
+
+- name: Magnet Web Page Saver
+  url: https://www.magnetforensics.com/resources/web-page-saver/
+  description: "Magnet Web Page Saver (v3.3 released September 17th, 2020) is a perfect tool for capturing how web pages look at a specific point in time. This is especially useful in situations where the web pages need to be displayed in an environment where Internet access is not available (such as a court room)."
+  platforms: [Web]
+  category: Acquisition
+  tags: [Web capture]
+
+- name: Magnet-ram-capture
+  url: https://www.magnetforensics.com/resources/magnet-ram-capture/
+  description: "Magnet RAM Capture is a free imaging tool designed to capture the physical memory of a suspect's computer, allowing investigators to recover and analyze valuable artifacts that are often only found in memory."
+  platforms: [Windows]
+  category: Acquisition
+  tags: [Memory]
+
+- name: MBOX Viewer
+  url: https://github.com/eneam/mboxviewer
+  description: A small but powerfull app for viewing MBOX files
+  platforms: [Any]
+  category: Parsing & Viewing
+  tags: [Email, MBOX]
+
+- name: MetadataPlus
+  url: https://github.com/nccgroup/MetadataPlus
+  description: A tool to extract metadata from Microsoft Office files that includes new locations not checked in other tools.
+  platforms: [Any]
+  category: Parsing & Viewing
+  tags: [Office, Metadata]
+
+- name: Mft2Csv
+  url: https://github.com/jschicht/Mft2Csv
+  description: "This tool is for parsing, decoding and logging information from the Master File Table ($MFT) to a csv. It is logging a large amount of data and that has been the main purpose from the very start. Having all this data in a csv is convenient for further analysis. It supports getting the $MFT from a variety of sources"
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [NTFS, "$MFT"]
+
+- name: Microsoft 365 Unified Audit Log Parser
+  url: https://github.com/LSylr-1/UAL_Parser
+  description: "Parse Microsoft 365 Unified Audit Logs into forensic-ready CSV files. Flattens JSON audit data with smart column handling, integrity validation, and forensic reporting."
+  platforms: [Cloud]
+  category: Parsing & Viewing
+  tags: [M365, Audit logs]
+
+- name: Microsoft Extractor Suite
+  url: https://microsoft-365-extractor-suite.readthedocs.io/en/latest/index.html
+  description: Powershell tool designed to streamline the process of collecting all necessary data and information from various sources within Microsoft.
+  platforms: [Cloud]
+  category: Acquisition
+  tags: [M365, Entra ID, PowerShell]
+
+- name: Microsoft Office Backstage Parser
+  url: https://github.com/ArsenalRecon/BackstageParser
+  description: "Arsenal's Backstage Parser is a Python tool that can be used to parse the contents of Microsoft Office files found in the \"\\Users(User)\\AppData\\Local\\Microsoft\\Office\\16.0\\BackstageinAppNavCache\" path."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Office]
+
+- name: Microsoft-Analyzer-Suite
+  url: https://github.com/evild3ad/Microsoft-Analyzer-Suite
+  description: A collection of PowerShell scripts for analyzing data from Microsoft 365 and Microsoft Entra ID.
+  platforms: [Cloud]
+  category: Analysis
+  tags: [M365, Entra ID]
+
+- name: Misc SQLite Queries
+  url: https://github.com/kacos2000/Queries
+  description: "Compilation of SQlite queries for commmon databases across Android, iOS, FireFox, Google Drive, Chrome, DropBox, Opera, Mozilla, WhatsApp, Viber, Skype, Windows, and others."
+  platforms: [Any]
+  category: Parsing & Viewing
+  tags: [SQLite, Queries]
+
+- name: Mobile Verification Toolkit
+  url: https://github.com/mvt-project/mvt
+  description: MVT (Mobile Verification Toolkit) helps with conducting forensics of mobile devices in order to find signs of a potential compromise.
+  platforms: [iOS, Android]
+  category: Analysis
+  tags: [Spyware]
+
+- name: Modern CSV
+  url: https://www.moderncsv.com/
+  description: "A Sophisticated CSV Editor/Viewer for Windows, Mac, and Linux."
+  platforms: [Any]
+  category: Utilities
+  tags: [CSV]
+
+- name: mpenginedb_parser
+  url: https://github.com/Protokol-7/mpenginedb_parser
+  description: "Standalone Python parser for Microsoft Defender's mpenginedb.db. Decrypts the RC4 page codec, replays the WAL, carves deleted rows and decodes every field to a timeline."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Defender, SQLite]
+
+- name: MS Word Parser
+  url: https://github.com/jjrboucher/MS-Word-Parser
+  description: Conduct a forensic analysis of one or more Microsoft Word docx/dotx/dotm files.
+  platforms: [Any]
+  category: Parsing & Viewing
+  tags: [Office]
+
+- name: MultiDrive
+  url: https://multidrive.io/
+  description: "High-speed disk management toolkit for Windows. Backup, clone, erase and restore entire drives with ease. Free CLI support included."
+  platforms: [Any]
+  category: Utilities
+  tags: [Disk imaging]
+
+- name: Mushy
+  url: https://www.doubleblak.com/app.php?id=Mushy
+  description: Mushy is a simple PList (and Binary PList) viewer. Drag and Drop PList/BPList to parse document.
+  platforms: [macOS, iOS]
+  category: Parsing & Viewing
+  tags: [Plist]
+
+- name: NetworkMiner
+  url: https://www.netresec.com/?page=NetworkMiner
+  description: "NetworkMiner is an open source network forensics tool that extracts artifacts, such as files, images, emails and passwords, from captured network traffic in PCAP files. NetworkMiner can also be used to capture live network traffic by sniffing a network interface."
+  platforms: [Any]
+  category: Analysis
+  tags: [Network, PCAP]
+
+- name: NGINX Parser
+  url: https://github.com/dfirvault/NGINX_Parser
+  description: "A fast, multithreaded Python script that recursively scans folders for web server logs (access, error, ssl) — including .log and .xz compressed files — and combines them by type into a clean, organized output directory."
+  platforms: [Linux]
+  category: Parsing & Viewing
+  tags: [Web server logs, NGINX]
+
+- name: NTFS Log Tracker
+  url: https://sites.google.com/site/forensicnote/ntfs-log-tracker
+  description: "This tool can parse $LogFile, $UsnJrnl:$J of NTFS and carve UsnJrnl record in multiple files(unallocated dump, file slack, pagefile.sys, memory dump, vss, ...)"
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [NTFS, "$LogFile", "$UsnJrnl"]
+
+- name: OCRMe
+  url: https://github.com/Beercow/OCRMe
+  description: Tool designed to parse OneDrive Business OCR Data from Microsoft.ListSync.db on Windows OS.
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [OneDrive, OCR]
+
+- name: OneDriveExplorer
+  url: https://github.com/Beercow/OneDriveExplorer
+  description: "OneDriveExplorer is a command line and GUI based application for reconstructing the folder structure of OneDrive from the <UserCid>.dat and <UserCid>.dat.previous file. Also supports parsing OneDrive logs with extensions .odl, .odlgz, .odlsent and .aold. Log parsing is heavily based on the work of Yogesh Khatri odl.py."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [OneDrive]
+
+- name: Parse_SMS.db
+  url: https://github.com/h4x0r/parse_sms.db
+  description: "Extracts iMessage, RCS, SMS/MMS chat history from iOS database file."
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [Messages, SQLite]
+
+- name: PDF CanOpener
+  url: https://www.windjack.com/product/pdfcanopener/
+  description: "PDF CanOpener is an Adobe® Acrobat® Plug-In for detailed analysis and COS level manipulation of PDF documents. It provides instant access to information about drawn objects (fonts, color spaces, page location, etc.) as well as a COS level tree view for analysis and manipulation of the internal object structure."
+  platforms: [Any]
+  category: Analysis
+  tags: [PDF]
+
+- name: PDF Forensics
+  url: https://github.com/jjrboucher/PDF-Forensics
+  description: "A free, open toolkit and training package for the forensic examination of PDF documents."
+  platforms: [Any]
+  category: Analysis
+  tags: [PDF, Training]
+
+- name: PDFRip
+  url: https://github.com/mufeedvh/pdfrip
+  description: A multi-threaded PDF password cracking utility equipped with commonly encountered password format builders and dictionary attacks.
+  platforms: [Any]
+  category: Decryption & Cracking
+  tags: [PDF, Passwords]
+
+- name: PhotoData-Synd-Photos.sqlite_Queries
+  url: https://github.com/ScottKjr3347/PhotoData-Synd-Photos.sqlite_Queries
+  description: This is a new repository used to provide updated SQLite queries for both Photos.sqlite databases. Most of the updated queries will work on both Photos.sqlite databases (PhotoData-Photos.sqlite and Syndication Photo Library-Photos.sqlite)
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [Photos, SQLite, Queries]
+
+- name: Pinterest Downloader GUI
+  url: https://github.com/sean1832/pinterest-dl-gui
+  description: "This is a web GUI for scraping Pinterest images with a given URL. It is built on top of the pinterest-dl api, which is a Python package and command line tool for downloading Pinterest images."
+  platforms: [Web]
+  category: Acquisition
+  tags: [Pinterest, OSINT]
+
+- name: Plaso
+  url: https://github.com/log2timeline/plaso
+  description: "Plaso or super timeline all the things, is a Python-based engine used by several tools for automatic creation of timelines. Plaso default behavior is to create super timelines but it also supports creating more targeted timelines. These timelines support digital forensic investigators/analysts, to correlate the large amount of information found in logs and other files found on an average computer."
+  platforms: [Any]
+  category: Analysis
+  tags: [Timeline]
+
+- name: Plist Map
+  url: https://github.com/stark4n6/script-stash
+  description: Walks through a plist file and creates a map of the file for future reference for Python parsers.
+  platforms: [macOS, iOS]
+  category: Utilities
+  tags: [Plist]
+
+- name: PowerShell-Hunter
+  url: https://github.com/MHaggis/PowerShell-Hunter
+  description: "PowerShell-Hunter is a growing collection of PowerShell-based threat hunting tools designed to help defenders investigate and detect malicious activity in Windows environments.PCA (Program Compatibility Assistant) Analysis, UserAssist Registry Analysis, Prefetch Hunter Analysis, Shellbag Hunter Analysis."
+  platforms: [Windows]
+  category: Analysis
+  tags: [Threat hunting, PowerShell]
+
+- name: ProtoDeep
+  url: https://github.com/mxrch/ProtoDeep
+  description: ProtoDeep is an easy to use tool that allows you to decode and analyze protobuf data.
+  platforms: [Any]
+  category: Parsing & Viewing
+  tags: [Protobuf]
+
+- name: Proton Mail Export Tool
+  url: https://proton.me/support/proton-mail-export-tool
+  description: The Proton Mail Export Tool is available for everyone. It helps you export decrypted emails from your Proton Mail account to your device. You can then view the messages or import them into another email account or email client.
+  platforms: [Cloud]
+  category: Acquisition
+  tags: [Proton, Email]
+
+- name: QEMU
+  url: https://qemu.weilnetz.de/w64/
+  description: A generic and open source machine emulator and virtualizer. Also contains conversion tool.
+  platforms: [Any]
+  category: Utilities
+  tags: [Virtualization, Disk images]
+
+- name: Rayhunter
+  url: https://github.com/EFForg/rayhunter
+  description: Rust tool to detect cell site simulators on an orbic mobile hotspot
+  platforms: [Other devices]
+  category: Analysis
+  tags: [Cell site simulators]
+
+- name: RecycleBin-Forensic_Explorer
+  url: https://github.com/akhil-dara/RecycleBin-Forensic-Explorer
+  description: "Browse Windows Recycle Bin from E01 forensic images with Explorer-style interface. Parse $I/$R artifacts, view deleted files in original folder structure, export with timestamps & hash calculation. Supports Win7/8/10/11. Built with PySide6, pyewf, pytsk3. CSV/JSON reports. DFIR tool for investigators."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Recycle Bin, E01]
+
+- name: RegRipper4.0
+  url: https://github.com/keydet89/RegRipper4.0
+  description: "Regripper's CLI tool can be used to surgically extract, translate, and display information (both data and metadata) from Registry-formatted files via plugins in the form of Perl-scripts. It allows the analyst to select a hive-file to parse and a plugin or a profile, which is a list of plugins to run against the given hive. The results go to STDOUT and can be redirected to a file, that the analyst designates."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Registry]
+
+- name: RLEAPP
+  url: https://github.com/abrignoni/RLEAPP
+  description: Returns Logs Events And Properties Parser.
+  platforms: [Cloud]
+  category: Parsing & Viewing
+  tags: [Warrant returns, LEAPP]
+
+- name: rm-exporter
+  url: https://github.com/chopikus/rm-exporter
+  description: Export large notes & folders from reMarkable.
+  platforms: [Other devices]
+  category: Acquisition
+  tags: [reMarkable]
+
+- name: Rufus
+  url: https://rufus.ie/en/
+  description: "Rufus is a utility that helps format and create bootable USB flash drives, such as USB keys/pendrives, memory sticks, etc."
+  platforms: [Any]
+  category: Utilities
+  tags: [Boot media]
+
+- name: Scrcpy
+  url: https://github.com/Genymobile/scrcpy
+  description: "This application mirrors Android devices (video and audio) connected via USB or over TCP/IP, and allows to control the device with the keyboard and the mouse of the computer. It does not require any root access. It works on Linux, Windows and macOS."
+  platforms: [Android]
+  category: Utilities
+  tags: [Screen mirroring]
+
+- name: SEGB Hunter
+  url: https://github.com/stark4n6/script-stash
+  description: "Hunt for SEGB files downward in iOS directory extractions, ZIP, or TAR archives."
+  platforms: [iOS]
+  category: Utilities
+  tags: [SEGB, Biome]
+
+- name: signal-ios-parser
+  url: https://github.com/ardfr/signal-ios-parser
+  description: Signal iOS SQLCipher parser with HTML reporting and attachment decryption
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [Signal, SQLCipher]
+
+- name: SignalBackup-tools
+  url: https://github.com/bepaald/signalbackup-tools
+  description: Tool to work with Signal Backup files.
+  platforms: [Android]
+  category: Decryption & Cracking
+  tags: [Signal]
+
+- name: Sigtop
+  url: https://github.com/tbvdm/sigtop
+  description: Export messages from Signal Desktop.
+  platforms: [Windows, macOS, Linux]
+  category: Parsing & Viewing
+  tags: [Signal, Messages]
+
+- name: Silk-v3-Decoder
+  url: https://github.com/kn007/silk-v3-decoder
+  description: "Decode silk v3 audio files (like wechat amr, aud files, qq slk files) and convert to other format (like mp3). Batch conversion support."
+  platforms: [Any]
+  category: Parsing & Viewing
+  tags: [WeChat, Audio]
+
+- name: SmackThatHash
+  url: https://github.com/Beercow/SmackThatHash
+  description: Hashing utility including AmCache SHA1 and QuickXorHash.
+  platforms: [Windows]
+  category: Utilities
+  tags: [Hashing, AmCache]
+
+- name: SpecTacular
+  url: https://github.com/Proudyoungone/SpecTacular
+  description: SpecTacular is a small standalone parser for Meta smart glasses artifacts.
+  platforms: [Other devices]
+  category: Parsing & Viewing
+  tags: [Meta glasses, Wearables]
+
+- name: Spoopy
+  url: https://www.doubleblak.com/app.php?id=Spoopy
+  description: This tool is designed to take the 'ChatConversationStore.plist file from SnapChat on iPhone and parse out the conversations into a useable format.
+  platforms: [iOS]
+  category: Parsing & Viewing
+  tags: [Snapchat, Plist]
+
+- name: SQBite
+  url: https://github.com/SpyderForensics/SQLite_Forensics/tree/main/SQBite
+  description: This script will parse all records in an SQLite Main Database File and WAL file. The files are processed at a physical level to ensure all data is extracted.
+  platforms: [Any]
+  category: Parsing & Viewing
+  tags: [SQLite, WAL]
+
+- name: SQLiteWalker
+  url: https://github.com/stark4n6/SQLiteWalker
+  description: SQLiteWalker is a python script to walk a folder or archive file looking for SQLite databases.
+  platforms: [Any]
+  category: Utilities
+  tags: [SQLite]
+
+- name: SRUM-DUMP
+  url: https://github.com/MarkBaggett/srum-dump/tree/version3
+  description: "SRUM-DUMP extracts data from the System Resource Utilization Management (SRUM) database and generates an Excel spreadsheet. This tool is invaluable for forensic investigations, as SRUM maintains records of applications that have run on a system within the last 30 days."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [SRUM]
+
+- name: streemBOXlite
+  url: https://github.com/00010111/streemBOXlite
+  description: The desktop client of box.com created the streemfs SQLite database file. streemBOXlite parses this file to extract useful data from it and aviod manunal work. Probably most useful will be the match of file name to cache id.
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Box, SQLite]
+
+- name: SysTools Free PST Viewer Tool
+  url: https://www.systoolsgroup.com/pst-viewer.html
+  description: Read emails from accessible and corrupted PST file even without Microsoft Outlook. Download PST file viewer for free and read Outlook data file mails and other attributes without any limitation.
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Outlook, Email]
+
+- name: TeraLogger
+  url: https://github.com/stark4n6/TeraLogger
+  description: A Teracopy history log parser
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [TeraCopy]
+
+- name: TGSpyder
+  url: https://github.com/Darksight-Analytics/tgspyder
+  description: "TGSpyder is a command-line OSINT tool for structured collection and analysis of Telegram data. It enables scraping of members, messages, invite links, users, and metadata from public and private Telegram groups and channels — exporting everything into investigator-friendly CSV files."
+  platforms: [Cloud]
+  category: Acquisition
+  tags: [Telegram, OSINT]
+
+- name: Thumbcache Viewer
+  url: https://thumbcacheviewer.github.io/
+  description: "Thumbcache Viewer allows you to extract thumbnail images from the thumbcache_*.db and iconcache_*.db database files found on Windows Vista, Windows 7, Windows 8, Windows 8.1, Windows 10, and Windows 11."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Thumbnails]
+
+- name: Thumbs Viewer
+  url: https://thumbsviewer.github.io/
+  description: "Thumbs Viewer allows you to extract thumbnail images from the Thumbs.db, ehthumbs.db, ehthumbs_vista.db, Image.db, Video.db, TVThumb.db, and musicThumbs.db database files found on various Windows operating systems."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Thumbnails]
+
+- name: Timesketch
+  url: https://github.com/google/timesketch
+  description: "Timesketch is an open-source tool for collaborative forensic timeline analysis. Using sketches you and your collaborators can easily organize your timelines and analyze them all at the same time. Add meaning to your raw data with rich annotations, comments, tags and stars."
+  platforms: [Any]
+  category: Analysis
+  tags: [Timeline, Collaboration]
+
+- name: Tool Fetcher
+  url: https://dfir-kev.medium.com/tool-fetcher-86691e65731b
+  description: "You can efficiently manage a comprehensive digital toolkit that stays current with the latest tool versions. ToolFetcher handles the technical details of downloading and organizing your tool set, allowing you to focus on other things."
+  platforms: [Any]
+  category: Utilities
+  tags: [Toolkit management]
+
+- name: Triage.zip
+  url: https://github.com/Digital-Defense-Institute/triage.zip
+  description: "triage.zip provides an out-of-the-box Velociraptor triage collector for Windows, pre-configured for rapid and effective incident response. The project is intended for responders who need a reliable offline collector without the hassle of building from scratch."
+  platforms: [Windows]
+  category: Acquisition
+  tags: [Velociraptor, Triage]
+
+- name: UAC
+  url: https://github.com/tclahr/uac
+  description: "Unix-Like Artifact Collector. Automates the collection of artifacts from Unix-like systems, including AIX, ESXi, FreeBSD, Linux, macOS, NetBSD, NetScaler, OpenBSD and Solaris."
+  platforms: [Linux, macOS]
+  category: Acquisition
+  tags: [Unix, ESXi]
+
+- name: UFADE
+  url: https://github.com/prosch88/UFADE
+  description: Universal Forensic Apple Device Extractor.
+  platforms: [iOS]
+  category: Acquisition
+
+- name: UFDR2DIR
+  url: https://github.com/DFIRScience/UFDR2DIR
+  description: A script to convert a Cellebrite UFDR to the original file structure.
+  platforms: [iOS, Android]
+  category: Utilities
+  tags: [Cellebrite]
+
+- name: Unfurl
+  url: https://github.com/obsidianforensics/unfurl
+  description: Extract and Visualize Data from URLs using Unfurl
+  platforms: [Web]
+  category: Parsing & Viewing
+  tags: [URLs]
+
+- name: URLScan
+  url: https://urlscan.io/
+  description: "urlscan.io is a free service to scan and analyse websites. When a URL is submitted to urlscan.io, an automated process will browse to the URL like a regular user and record the activity that this page navigation creates. This includes the domains and IPs contacted, the resources (JavaScript, CSS, etc) requested from those domains, as well as additional information about the page itself. urlscan.io will take a screenshot of the page, record the DOM content, JavaScript global variables, cookies created by the page, and a myriad of other observations. If the site is targeting the users one of the more than 900 brands tracked by urlscan.io, it will be highlighted as potentially malicious in the scan results."
+  platforms: [Web]
+  category: Online & Reference
+  tags: [URLs, Threat intel]
+
+- name: UsnJrnl2Csv
+  url: https://github.com/jschicht/UsnJrnl2Csv
+  description: "Parser for $UsnJrnl on NTFS."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [NTFS, "$UsnJrnl"]
+
+- name: usnjrnl_rewind
+  url: https://github.com/CyberCX-DFIR/usnjrnl_rewind
+  description: This script will process the outputs of Eric Zimmerman's MFTEcmd tool and produce a csv that has the complete and correct path for every file and folder (no more Unknowns).
+  platforms: [Windows]
+  category: Analysis
+  tags: [NTFS, "$UsnJrnl"]
+
+- name: VirusTotal
+  url: https://www.virustotal.com/gui/home/upload
+  description: "Analyse suspicious files, domains, IPs and URLs to detect malware and other breaches, automatically share them with the security community."
+  platforms: [Web]
+  category: Online & Reference
+  tags: [Malware, Threat intel]
+
+- name: VLEAPP
+  url: https://github.com/abrignoni/VLEAPP
+  description: Vehicle Logs Events And Properties Parser.
+  platforms: [Other devices]
+  category: Parsing & Viewing
+  tags: [Vehicles, LEAPP]
+
+- name: Volatility
+  url: https://github.com/volatilityfoundation/volatility3
+  description: Volatility is the world's most widely used framework for extracting digital artifacts from volatile memory (RAM) samples.
+  platforms: [Any]
+  category: Analysis
+  tags: [Memory]
+
+- name: VolWeb
+  url: https://github.com/k1nd0ne/VolWeb
+  description: VolWeb is a digital forensic memory analysis platform that leverages the power of the Volatility 3 framework. It is dedicated to aiding in investigations and incident responses.
+  platforms: [Any]
+  category: Analysis
+  tags: [Memory]
+
+- name: vPhone Workstation
+  url: https://github.com/zqxwce/vphone-ws
+  description: "A native macOS app for managing virtual iPhones - browse, create, and boot iOS research VMs from a single window."
+  platforms: [iOS]
+  category: Utilities
+  tags: [Virtualization, Research]
+
+- name: wa-crypt-tools
+  url: https://github.com/ElDavoo/wa-crypt-tools
+  description: "Manage WhatsApp .crypt12, .crypt14 and .crypt15 files."
+  platforms: [Android]
+  category: Decryption & Cracking
+  tags: [WhatsApp]
+
+- name: WAInsight
+  url: https://github.com/akhil-dara/WAInsight
+  description: "Forensic analysis of already-acquired WhatsApp Android databases - browse every chat exactly like the WhatsApp home screen, plus 30 forensic pages: media recovery, visual-hash search, contact + group reports, offline export bundles. Read-only by construction."
+  platforms: [Android]
+  category: Parsing & Viewing
+  tags: [WhatsApp]
+
+- name: WAT (Windows ADS Triage)
+  url: https://github.com/0xf4b10f/WAT
+  description: "WAT is a forensic command-line tool for enumerating and triaging NTFS Alternate Data Streams (ADS) on Windows systems. It surfaces hidden stream data, optionally computes Shannon entropy, flags recently modified files, and exports results to CSV for downstream analysis."
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [NTFS, ADS]
+
+- name: Web-Check
+  url: https://github.com/Lissy93/web-check
+  description: "Get an insight into the inner-workings of a given website: uncover potential attack vectors, analyse server architecture, view security configurations, and learn what technologies a site is using."
+  platforms: [Web]
+  category: Online & Reference
+  tags: [OSINT]
+
+- name: Whapa
+  url: https://github.com/B16f00t/whapa
+  description: "Whapa is a set of graphical forensic tools to analyze whatsapp from Android and soon iOS devices. All the tools have been written in Python 3.8 and have been tested on linux, windows and macOS systems."
+  platforms: [Android, iOS]
+  category: Parsing & Viewing
+  tags: [WhatsApp]
+
+- name: WhatsApp ForensiCore
+  url: https://github.com/UCAPEM-ACADEMY/WhatsApp-ForensiCore
+  description: "Forensic analysis and visualization solution for incremental WhatsApp files, including deleted message recovery and reporting."
+  platforms: [Android]
+  category: Analysis
+  tags: [WhatsApp, Deleted data]
+
+- name: WIN-FOR
+  url: https://github.com/digitalsleuth/WIN-FOR
+  description: Windows Forensics Environment Builder
+  platforms: [Any]
+  category: Utilities
+  tags: [Forensic environment]
+
+- name: Windows Live Information Viewer
+  url: https://github.com/kacos2000/Win10LiveInfo
+  description: "Gather Information from a running Windows Workstation, collected via CIM or the Registry."
+  platforms: [Windows]
+  category: Acquisition
+  tags: [Live response, Registry]
+
+- name: WinFE Builder
+  url: https://github.com/4n6Wizard/WinFEBuilder
+  description: "Build a bootable Windows Forensic Environment (WinFE) USB or ISO using the official WinFE framework, the Windows ADK 1809, and DISM."
+  platforms: [Any]
+  category: Utilities
+  tags: [Boot media, Forensic environment]
+
+- name: WINHELLO2hashcat
+  url: https://github.com/Banaanhangwagen/WINHELLO2hashcat
+  description: With this tool one can extract the 'hash' from a WINDOWS HELLO PIN.
+  platforms: [Windows]
+  category: Decryption & Cracking
+  tags: [Windows Hello, Passwords]
+
+- name: WinSearchDBAnalyzer
+  url: https://github.com/AndrewRathbun/WinSearchDBAnalyzer
+  description: Parse normal records and recover deleted records in Windows.edb. This file is related to Windows Search and can contain many interesting forensic artifacts.
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Windows Search, ESE]
+
+- name: WriteBlocking Validation Utility
+  url: https://wiebetech.com/software/writeblocking-validation-utility/
+  description: The WriteBlocking Validation Utility provides an easy-to-use method to determine if a hardware writeblocker blocks low-level hard drive commands.
+  platforms: [Any]
+  category: Utilities
+  tags: [Write blocker, Validation]
+
+- name: XstReader
+  url: https://github.com/iluvadev/XstReader
+  description: XstReader is an open source viewer for Microsoft Outlook's .ost and .pst files. View and inspect all content and export messages and attachments.
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Outlook, Email]
+
+- name: ZAPiXDESK
+  url: https://github.com/kraftdenker/ZAPiXDESK
+  description: A script that extracts DBKey and decrypts all SQLITE3 database files (including db and write-ahead-logfiles).
+  platforms: [Windows]
+  category: Decryption & Cracking
+  tags: [WhatsApp, SQLite]
+
+- name: ZAPiXWEB
+  url: https://github.com/kraftdenker/ZAPiXWEB
+  description: "A script that extracts through Whatsapp WEB data records. This live acquisition technique allows automated extraction of messages, attachments, contacts, and account data from WhatsApp Web sessions opened in web browsers, even if in a disconnected computer."
+  platforms: [Web]
+  category: Acquisition
+  tags: [WhatsApp, Live response]
