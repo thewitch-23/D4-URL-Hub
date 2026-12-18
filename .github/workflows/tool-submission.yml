@@ -1,0 +1,57 @@
+name: Add approved tool submission
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: tools-yaml
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: ${{ github.event.issue.number }}
+      RESULT_FILE: ${{ runner.temp }}/result.md
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Add tool to tools.yaml
+        run: node scripts/add-from-issue.mjs
+
+      - name: Commit and publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add tools.yaml
+          git commit -m "Add tool from #$ISSUE"
+          git push
+          gh workflow run deploy.yml --ref main
+
+      - name: Comment and close
+        run: |
+          gh issue comment "$ISSUE" --body-file "$RESULT_FILE"
+          gh issue close "$ISSUE" --reason completed
+
+      - name: Report problem on the issue
+        if: failure()
+        run: |
+          if [ -f "$RESULT_FILE" ]; then
+            gh issue comment "$ISSUE" --body-file "$RESULT_FILE"
+          else
+            gh issue comment "$ISSUE" --body "Something went wrong adding this tool. See the Actions log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          gh issue edit "$ISSUE" --remove-label approved
