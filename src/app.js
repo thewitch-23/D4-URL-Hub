@@ -4,9 +4,8 @@
   const TOOLS = D.tools;
   const BY_ID = new Map(TOOLS.map(t => [t.id, t]));
   const $ = (s, el = document) => el.querySelector(s);
-  const wide = window.matchMedia('(min-width: 1101px)');
 
-  const state = { q: '', category: '', platform: [], tag: [], hideArchived: false, sort: 'relevance', selected: null };
+  const state = { q: '', category: '', platform: [], tag: [], hideArchived: false, sort: 'relevance', selected: null, open: false };
   let results = [];
 
   // ── Search ────────────────────────────────────────────────────────────────
@@ -77,20 +76,12 @@
     const { list, catCounts, catTotal, platCounts } = compute();
     results = list;
     const now = Date.now();
+    if (state.selected && !list.some(t => t.id === state.selected)) { state.selected = null; if (state.open) closeFly(); }
 
-    if (!state.selected || !list.some(t => t.id === state.selected)) state.selected = wide.matches && list[0] ? list[0].id : null;
-
-    const rows = [];
-    for (const t of list) {
-      const sel = t.id === state.selected;
-      rows.push(renderRow(t, { now, selected: sel }));
-      if (sel && !wide.matches) rows.push(`<li class="inline-det">${renderDetail(t, { now, active: state })}</li>`);
-    }
-    $('#list').innerHTML = rows.join('');
+    $('#list').innerHTML = list.map(t => renderRow(t, { now, selected: t.id === state.selected })).join('');
     $('#empty').hidden = list.length > 0;
     $('#empty-q').textContent = state.q ? `“${state.q}”` : 'these filters';
     $('#count').textContent = list.length === TOOLS.length ? `${list.length} tools` : `${list.length} of ${TOOLS.length} tools`;
-    renderPane();
 
     $('#tabs').innerHTML = renderTabs(D.categories, catCounts, catTotal, state.category);
     $('#plats').innerHTML = renderPlatforms(PLATS, platCounts, state.platform);
@@ -100,31 +91,72 @@
     $('#active').innerHTML = pills.join('') + (anything ? '<button type="button" class="link" data-act="clear">Clear all</button>' : '');
     $('#hide-archived').checked = state.hideArchived;
     $('#sort').value = state.sort;
+    if (state.open) fillFly();
     syncUrl();
-
-    if (opts.reveal) { const el = document.getElementById('t-' + state.selected); if (el) el.scrollIntoView({ block: 'nearest' }); }
+    if (opts.reveal) reveal();
   }
 
-  function renderPane() {
-    if (!wide.matches) return;
+  function reveal() {
+    const el = state.selected && document.getElementById('t-' + state.selected);
+    if (el) el.scrollIntoView({ block: 'nearest' });
+  }
+
+  // Highlight a row (keyboard) without opening anything.
+  function highlight(id) {
+    state.selected = id;
+    document.querySelectorAll('.row.sel').forEach(r => r.classList.remove('sel'));
+    const el = document.getElementById('t-' + id);
+    if (el) el.classList.add('sel');
+    if (state.open) fillFly();
+    reveal();
+  }
+
+  // ── Flyout ────────────────────────────────────────────────────────────────
+  const fly = $('#flyout'), scrim = $('#scrim');
+  let returnFocus = null, closeTimer;
+
+  function fillFly() {
     const t = BY_ID.get(state.selected);
-    $('#pane').innerHTML = renderDetail(t, { now: Date.now(), active: state });
-    $('#pane').scrollTop = 0;
+    if (!t) return;
+    $('#fly-body').innerHTML = renderDetail(t, { now: Date.now(), active: state });
+    $('#fly-body').scrollTop = 0;
+    const i = results.findIndex(r => r.id === t.id);
+    $('#fly-pos').textContent = i >= 0 ? `${i + 1} of ${results.length}` : '';
+    fly.querySelector('[data-act=prev]').disabled = i <= 0;
+    fly.querySelector('[data-act=next]').disabled = i < 0 || i >= results.length - 1;
   }
 
-  function select(id, opts = {}) {
-    if (!wide.matches && state.selected === id && !opts.keep) state.selected = null; // tap again to close on phones
-    else state.selected = id;
-    if (wide.matches) {
-      document.querySelectorAll('.row.sel').forEach(r => r.classList.remove('sel'));
-      const el = document.getElementById('t-' + id);
-      if (el) { el.classList.add('sel'); if (opts.reveal) el.scrollIntoView({ block: 'nearest' }); }
-      renderPane();
-      syncUrl();
-    } else {
-      render({ reveal: opts.reveal });
+  function openFly(id) {
+    highlight(id);
+    clearTimeout(closeTimer);
+    if (!state.open) {
+      returnFocus = document.activeElement;
+      state.open = true;
+      fly.hidden = false; scrim.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('fly-open')));
     }
+    fillFly();
+    fly.querySelector('[data-act=close]').focus({ preventScroll: true });
   }
+
+  function closeFly() {
+    if (!state.open) return;
+    state.open = false;
+    document.body.classList.remove('fly-open');
+    closeTimer = setTimeout(() => { fly.hidden = true; scrim.hidden = true; }, 260);
+    const row = state.selected && document.getElementById('t-' + state.selected);
+    const back = row || returnFocus;
+    if (back && back.focus) back.focus({ preventScroll: true });
+  }
+
+  function step(dir) {
+    if (!results.length) return;
+    const i = results.findIndex(t => t.id === state.selected);
+    const next = i < 0 ? 0 : Math.max(0, Math.min(results.length - 1, i + dir));
+    highlight(results[next].id);
+  }
+
+  scrim.addEventListener('click', closeFly);
 
   // ── URL state ─────────────────────────────────────────────────────────────
   function syncUrl() {
@@ -148,7 +180,7 @@
     state.hideArchived = p.get('archived') === 'hide';
     state.sort = p.get('sort') || 'relevance';
     const m = /^#t-(.+)$/.exec(location.hash);
-    if (m && BY_ID.has(decodeURIComponent(m[1]))) state.selected = decodeURIComponent(m[1]);
+    if (m && BY_ID.has(decodeURIComponent(m[1]))) { state.selected = decodeURIComponent(m[1]); state.openOnLoad = true; }
     $('#q').value = state.q;
   }
 
@@ -176,7 +208,7 @@
     if (row) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let the browser open it
       e.preventDefault();
-      select(row.dataset.id);
+      openFly(row.dataset.id);
       return;
     }
     const el = e.target.closest('button, a');
@@ -191,6 +223,9 @@
       render({ reveal: true });
       return;
     }
+    if (el.dataset.act === 'close') { closeFly(); return; }
+    if (el.dataset.act === 'prev') { step(-1); return; }
+    if (el.dataset.act === 'next') { step(1); return; }
     const act = el.dataset.act;
     if (!act) return;
     if (act === 'clear') { clearAll(); $('#q').focus(); }
@@ -204,28 +239,29 @@
   document.addEventListener('keydown', e => {
     const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
     const q = $('#q');
+    if (e.key === 'Escape' && state.open) { e.preventDefault(); closeFly(); return; }
     if ((e.key === '/' && !inField) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) {
-      e.preventDefault(); q.focus(); q.select(); return;
+      e.preventDefault(); if (state.open) closeFly(); q.focus(); q.select(); return;
     }
     if (e.key === 'Escape' && document.activeElement === q) {
       if (q.value) { q.value = ''; state.q = ''; render(); } else q.blur();
       return;
     }
-    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && (!inField || document.activeElement === q) && results.length) {
-      e.preventDefault();
-      const i = results.findIndex(t => t.id === state.selected);
-      const next = e.key === 'ArrowDown' ? Math.min(results.length - 1, i + 1) : Math.max(0, i - 1);
-      select(results[next].id, { reveal: true, keep: true });
-      return;
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && (!inField || document.activeElement === q)) {
+      e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); return;
     }
-    if (e.key === 'Enter' && document.activeElement === q && state.selected) {
-      const t = BY_ID.get(state.selected);
-      if (t) window.open(t.url, '_blank', 'noopener');
+    if (e.key === 'Enter' && document.activeElement === q && state.selected) { e.preventDefault(); openFly(state.selected); return; }
+    if (e.key === 'Tab' && state.open) { // keep focus inside the open flyout
+      const f = [...fly.querySelectorAll('button:not([disabled]), a[href]')];
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!fly.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
     }
   });
 
-  wide.addEventListener('change', () => render());
-  window.addEventListener('hashchange', () => { readUrl(); render({ reveal: true }); });
+  window.addEventListener('hashchange', () => { readUrl(); render({ reveal: true }); if (state.openOnLoad) { state.openOnLoad = false; openFly(state.selected); } });
 
   // ── Clipboard, toast ──────────────────────────────────────────────────────
   let toastTimer;
@@ -283,4 +319,5 @@
 
   readUrl();
   render({ reveal: !!state.selected });
+  if (state.openOnLoad) { state.openOnLoad = false; if (BY_ID.has(state.selected) && results.some(t => t.id === state.selected)) openFly(state.selected); }
 })();

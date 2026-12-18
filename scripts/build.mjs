@@ -39,7 +39,6 @@ const platOrder = PLATFORMS.filter(p => p !== 'Any').concat('Any');
 // Fonts are embedded so the page (and the offline copy) makes no outside requests.
 const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'src', 'fonts', f)).toString('base64');
 const fontFace = `@font-face{font-family:"Geist";src:url(${font('geist.woff2')}) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Pixel";src:url(${font('geist-pixel.woff2')}) format("woff2");font-display:swap}
 `;
 
 // Browser bundle: render.js without `export`, then the app.
@@ -59,7 +58,6 @@ const fill = {
   UPDATED: updated,
   HEALTH_NOTE: hasHealth ? ' &nbsp; <span>GitHub stats refresh daily</span>' : '',
   ROWS: tools.map(t => R.renderRow(t, { now })).join('\n'),
-  DETAIL: R.renderDetail(tools[0], { now }),
   TABS: R.renderTabs(CATEGORIES, catCounts, tools.length, ''),
   PLATS: R.renderPlatforms(platOrder, platCounts, []),
 };

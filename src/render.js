@@ -1,6 +1,11 @@
 // Shared rendering: imported by the build (to pre-render HTML) and inlined into the page (for live filtering).
 // Pure string functions, no DOM access.
 
+export const CAT_CLASS = {
+  'Acquisition': 'k-acq', 'Parsing & Viewing': 'k-parse', 'Analysis': 'k-anal',
+  'Decryption & Cracking': 'k-dec', 'Utilities': 'k-util', 'Online & Reference': 'k-ref',
+};
+
 export function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -42,9 +47,9 @@ export function renderRow(t, { now = Date.now(), selected = false } = {}) {
   if (gh && gh.archived) stat = '<span class="flag flag-red">Archived</span>';
   else if (isStale(gh, now)) stat = `<span class="stale" title="No commits for over two years">${fmtStars(gh.stars)}</span>`;
   else if (gh) stat = fmtStars(gh.stars);
-  return `<li><a class="row${selected ? ' sel' : ''}" id="t-${esc(t.id)}" data-id="${esc(t.id)}" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">
+  return `<li><a class="row ${CAT_CLASS[t.category] || ''}${selected ? ' sel' : ''}" id="t-${esc(t.id)}" data-id="${esc(t.id)}" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">
 <span class="r-name">${esc(t.name)}</span><span class="r-desc">${esc(t.description)}</span>
-<span class="r-plat">${esc(t.platforms.join(', '))}</span><span class="r-stat">${stat}</span></a></li>`;
+<span class="r-cat">${esc(t.category)}</span><span class="r-plat">${esc(t.platforms.join(', '))}</span><span class="r-stat">${stat}</span></a></li>`;
 }
 
 // The details panel (right side on desktop, under the row on phones).
@@ -63,9 +68,9 @@ export function renderDetail(t, { now = Date.now(), active = {} } = {}) {
 </dl>` : '';
 
   const chip = (f, v, cls) => `<button type="button" class="chip ${cls}${(active[f] || []).includes(v) ? ' on' : ''}" data-f="${f}" data-v="${esc(v)}" title="Show only ${esc(v)} tools">${esc(v)}</button>`;
-  return `<article class="det" data-id="${esc(t.id)}">
-  <p class="det-cat"><button type="button" class="link" data-f="category" data-v="${esc(t.category)}">${esc(t.category)}</button></p>
-  <h2 class="det-name">${esc(t.name)}</h2>
+  return `<article class="det ${CAT_CLASS[t.category] || ''}" data-id="${esc(t.id)}">
+  <p class="det-cat"><button type="button" class="cat" data-f="category" data-v="${esc(t.category)}" title="Show only ${esc(t.category)} tools">${esc(t.category)}</button></p>
+  <h2 class="det-name" id="fly-title">${esc(t.name)}</h2>
   <p class="det-desc">${esc(t.description)}</p>
   ${status}
   <div class="det-actions">
@@ -80,7 +85,7 @@ export function renderDetail(t, { now = Date.now(), active = {} } = {}) {
 }
 
 export function renderTabs(categories, counts, total, selected) {
-  const tab = (v, label, n) => `<button type="button" class="tab${selected === v ? ' on' : ''}" data-cat="${esc(v)}" aria-pressed="${selected === v}"${n === 0 && selected !== v ? ' disabled' : ''}>${esc(label)}<span>${n}</span></button>`;
+  const tab = (v, label, n) => `<button type="button" class="tab ${CAT_CLASS[v] || ''}${selected === v ? ' on' : ''}" data-cat="${esc(v)}" aria-pressed="${selected === v}"${n === 0 && selected !== v ? ' disabled' : ''}>${esc(label)}<span>${n}</span></button>`;
   return tab('', 'All', total) + categories.map(c => tab(c, c, counts[c] || 0)).join('');
 }
 

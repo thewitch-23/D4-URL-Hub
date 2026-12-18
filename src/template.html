@@ -23,7 +23,7 @@
 
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="./"><img src="favicon.ico" width="28" height="28" alt=""><span>URL Hub</span></a>
+    <a class="brand" href="./" aria-label="D4 URL Hub home"><img src="favicon.ico" width="28" height="28" alt=""><span>URL Hub</span></a>
     <nav class="top-nav" aria-label="Site">
       <a href="{{REPO}}/issues/new?template=new-tool.yml" target="_blank" rel="noopener">Suggest a tool</a>
       <details class="menu" id="dl-menu">
@@ -43,12 +43,9 @@
   </div>
 </header>
 
-<section class="hero wrap">
-  <h1 class="word" aria-label="D4 URL Hub">D4 URL HUB</h1>
-  <div class="hero-sub">
-    <p>DFIR tools, scripts and resources. <strong>{{N}} listed.</strong></p>
-    <p class="dim">Updated {{UPDATED}}</p>
-  </div>
+<section class="intro wrap">
+  <h1>D4 URL Hub</h1>
+  <p>A curated list of DFIR tools, scripts and resources. <span class="dim">{{N}} tools, updated {{UPDATED}}.</span></p>
 </section>
 
 <div class="bar">
@@ -56,7 +53,7 @@
     <label class="search">
       <svg aria-hidden="true"><use href="#i-search"/></svg>
       <span class="sr">Search tools</span>
-      <input id="q" type="search" placeholder="Search {{N}} tools" autocomplete="off" spellcheck="false">
+      <input id="q" type="search" placeholder="Search tools, artifacts, apps" autocomplete="off" spellcheck="false">
       <kbd aria-hidden="true">/</kbd>
     </label>
   </div>
@@ -86,6 +83,7 @@
     <div class="list-head">
       <span id="count" aria-live="polite">{{N}} tools</span>
       <span class="lh-desc">What it does</span>
+      <span class="lh-cat">Category</span>
       <span class="lh-plat">Platform</span>
       <span class="lh-stat">Stars</span>
     </div>
@@ -96,8 +94,18 @@
         <a class="btn" href="{{REPO}}/issues/new?template=new-tool.yml" target="_blank" rel="noopener">Suggest a tool</a></p>
     </div>
   </section>
-  <aside class="pane" id="pane" aria-live="polite" aria-label="Tool details">{{DETAIL}}</aside>
 </main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="flyout" id="flyout" role="dialog" aria-modal="true" aria-labelledby="fly-title" hidden>
+  <div class="fly-top">
+    <span class="fly-pos dim" id="fly-pos"></span>
+    <button type="button" class="fly-nav" data-act="prev" aria-label="Previous tool" title="Previous (↑)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg></button>
+    <button type="button" class="fly-nav" data-act="next" aria-label="Next tool" title="Next (↓)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+    <button type="button" class="fly-nav" data-act="close" aria-label="Close details" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="fly-body" id="fly-body"></div>
+</aside>
 
 <footer class="foot wrap">
   <p>An unofficial, personal project maintained in spare time. Being listed isn't an endorsement. Validate any tool before using it on evidence.</p>
