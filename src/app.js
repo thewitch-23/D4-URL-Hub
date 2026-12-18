@@ -5,9 +5,8 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const GROUPS = ['platform', 'category', 'tag'];
-  const TAG_PREVIEW = 14;
 
-  const state = { q: '', platform: [], category: [], tag: [], hideArchived: false, sort: 'relevance', allTags: false, tagQuery: '' };
+  const state = { q: '', platform: [], category: [], tag: [], hideArchived: false, sort: 'relevance' };
 
   // ── Search index ──────────────────────────────────────────────────────────
   const norm = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
@@ -84,12 +83,6 @@
   }
 
   // ── Rendering ─────────────────────────────────────────────────────────────
-  const allTags = (() => {
-    const c = {};
-    TOOLS.forEach(t => t.tags.forEach(g => c[g] = (c[g] || 0) + 1));
-    return Object.keys(c).sort((a, b) => c[b] - c[a] || a.localeCompare(b));
-  })();
-
   function render() {
     const { results, counts } = compute();
     const now = Date.now();
@@ -103,18 +96,6 @@
 
     $('#facet-platform').innerHTML = renderFacetOptions('platform', D.platforms.filter(p => p !== 'Any').concat('Any'), counts.platform, state.platform);
     $('#facet-category').innerHTML = renderFacetOptions('category', D.categories, counts.category, state.category);
-
-    // Tags: selected first, then most common; optional search box when expanded.
-    const tq = norm(state.tagQuery);
-    let tagList = allTags.filter(g => !tq || norm(g).includes(tq));
-    if (!state.allTags && !tq) {
-      const top = tagList.filter(g => (counts.tag[g] || 0) > 0).slice(0, TAG_PREVIEW);
-      tagList = [...new Set([...state.tag, ...top])];
-    }
-    $('#facet-tag').innerHTML = renderFacetOptions('tag', tagList, counts.tag, state.tag);
-    $('#tag-more').textContent = state.allTags ? 'Show fewer' : `Show all ${allTags.length}`;
-    $('#tag-more').setAttribute('aria-expanded', String(state.allTags));
-    $('#tag-search-wrap').hidden = !state.allTags;
 
     // Active filter chips
     const chips = [];
@@ -178,8 +159,6 @@
     else if (el.id === 'sort') { state.sort = el.value; render(); }
   });
 
-  $('#tag-search').addEventListener('input', e => { state.tagQuery = e.target.value; render(); });
-  $('#tag-more').addEventListener('click', () => { state.allTags = !state.allTags; state.tagQuery = ''; $('#tag-search').value = ''; render(); });
 
   document.addEventListener('click', e => {
     const el = e.target.closest('button, a');

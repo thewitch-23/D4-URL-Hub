@@ -23,10 +23,12 @@
 
 <header class="site-head">
   <div class="wrap head-row">
+    <h1 class="sr">D4 URL Hub</h1>
     <a class="brand" href="./" aria-label="D4 URL Hub home">
       <img class="brand-logo" src="favicon.ico" width="32" height="32" alt="">
       <span class="brand-text">URL Hub</span>
     </a>
+    <p class="tagline">A curated list of DFIR tools, scripts and resources</p>
     <nav class="head-actions" aria-label="Site">
       <a class="btn btn-ghost" href="{{REPO}}/issues/new?template=new-tool.yml" target="_blank" rel="noopener">Suggest a tool</a>
       <details class="menu" id="dl-menu">
@@ -45,10 +47,6 @@
       </div>
       <a class="icon-btn gh" href="{{REPO}}" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" class="fill"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2Z"/></svg></a>
     </nav>
-  </div>
-  <div class="wrap intro">
-    <h1>DFIR tools, sorted so you can find the right one fast.</h1>
-    <p class="lede">{{N}} hand-picked forensic tools, scripts and resources. Filter by where the evidence came from, what you need to do, or the artifact in front of you.</p>
   </div>
 </header>
 
@@ -73,24 +71,17 @@
       <button type="button" class="icon-btn" data-act="close-filters" aria-label="Close filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
     </div>
     <fieldset class="facet">
-      <legend>Platform <span class="hint">where the evidence came from</span></legend>
+      <legend>Platform</legend>
       <ul id="facet-platform">{{FACET_PLATFORM}}</ul>
     </fieldset>
     <fieldset class="facet">
-      <legend>Category <span class="hint">what the tool does</span></legend>
+      <legend>Category</legend>
       <ul id="facet-category">{{FACET_CATEGORY}}</ul>
     </fieldset>
     <fieldset class="facet">
-      <legend>Artifact &amp; app</legend>
-      <div id="tag-search-wrap" hidden><input id="tag-search" type="search" class="mini-input" placeholder="Find a tag…" aria-label="Find a tag"></div>
-      <ul id="facet-tag" class="facet-tags">{{FACET_TAG}}</ul>
-      <button type="button" class="link-btn" id="tag-more" aria-expanded="false">Show all</button>
-    </fieldset>
-    <fieldset class="facet">
-      <legend>Repo status</legend>
+      <legend>GitHub</legend>
       <label class="opt switch"><input type="checkbox" id="hide-archived"><span class="opt-label">Hide archived GitHub repos</span></label>
     </fieldset>
-    <p class="sidebar-foot">Tip: options in the same group widen your results; options in different groups narrow them.</p>
   </aside>
   <div class="scrim" id="scrim" aria-hidden="true"></div>
 
@@ -117,7 +108,7 @@
       <h2>Nothing matches <span id="empty-q"></span></h2>
       <p>Try fewer words, or remove a filter.</p>
       <p><button type="button" class="btn" data-act="clear">Clear search and filters</button>
-         <a class="btn btn-ghost" href="{{REPO}}/issues/new?template=new-tool.yml" target="_blank" rel="noopener">Know a tool that fits? Suggest it</a></p>
+         <a class="btn btn-ghost" href="{{REPO}}/issues/new?template=new-tool.yml" target="_blank" rel="noopener">Suggest a tool</a></p>
     </div>
   </main>
 </div>

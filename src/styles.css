@@ -77,11 +77,12 @@ svg.fill { fill: currentColor; stroke: none; }
 .link-btn:hover { text-decoration: underline; }
 
 /* ── Header ──────────────────────────────────────────────────────────────── */
-.site-head { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-bottom: 1px solid var(--line); }
+.site-head { background: var(--bg-2); }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
 .brand:hover { text-decoration: none; }
 .brand-logo { display: block; width: 32px; height: 32px; }
+.tagline { margin: 0 auto 0 4px; padding-left: 14px; border-left: 1px solid var(--line-2); color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .head-actions { display: flex; align-items: center; gap: 8px; }
 .intro { padding: 28px 24px 36px; }
 .intro h1 { margin: 0 0 10px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; letter-spacing: -.025em; font-weight: 750; max-width: 22ch; text-wrap: balance; }
@@ -104,7 +105,7 @@ svg.fill { fill: currentColor; stroke: none; }
 .menu-pop button:hover, .menu-pop a:hover { background: var(--surface-2); text-decoration: none; }
 
 /* ── Search bar (sticky) ─────────────────────────────────────────────────── */
-.searchbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent);
+.searchbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg-2) 92%, transparent);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .search-row { display: flex; gap: 10px; padding-top: 14px; padding-bottom: 14px; }
 .search { position: relative; flex: 1; display: flex; align-items: center; }
@@ -231,9 +232,7 @@ svg.fill { fill: currentColor; stroke: none; }
   .toolbar-right .sort { margin-left: auto; }
   .search input { font-size: 16px; }
   .search input::placeholder { font-size: 14px; }
-  .lede { display: none; }
-  .intro { padding-bottom: 18px; }
-  .intro h1 { font-size: 24px; }
+  .tagline { display: none; }
   .menu-pop { width: min(300px, calc(100vw - 32px)); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
