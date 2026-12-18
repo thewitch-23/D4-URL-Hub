@@ -1,0 +1,52 @@
+name: Weekly link check
+
+on:
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/list-urls.mjs > urls.txt
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 3 --timeout 30
+            --accept "100..=103,200..=299,403,429"
+            urls.txt
+          output: lychee/out.md
+          fail: false
+
+      - name: Open or update the "Broken links" issue
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create broken-links --color d73a4a --description "Found by the weekly link check" --force
+          {
+            echo "The weekly link check found links in \`tools.yaml\` that didn't load. Some sites block automated checks, so open each one before removing it."
+            echo
+            cat lychee/out.md
+          } > body.md
+          n=$(gh issue list --label broken-links --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file body.md
+            gh issue comment "$n" --body "Re-checked on $(date -u +%F): still finding broken links (list above updated)."
+          else
+            gh issue create --title "Broken links found" --label broken-links --body-file body.md
+          fi
