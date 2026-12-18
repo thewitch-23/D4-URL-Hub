@@ -28,15 +28,19 @@ const now = Date.now();
 const generated = new Date().toISOString();
 const read = f => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8');
 
-// Facet counts for the pre-rendered (no filters) page
-const counts = { platform: {}, category: {}, tag: {} };
+// Counts for the pre-rendered (no filters) page
+const catCounts = {}, platCounts = {};
 for (const t of tools) {
-  t.platforms.forEach(p => counts.platform[p] = (counts.platform[p] || 0) + 1);
-  counts.category[t.category] = (counts.category[t.category] || 0) + 1;
-  t.tags.forEach(g => counts.tag[g] = (counts.tag[g] || 0) + 1);
+  catCounts[t.category] = (catCounts[t.category] || 0) + 1;
+  t.platforms.forEach(p => platCounts[p] = (platCounts[p] || 0) + 1);
 }
-const topTags = Object.keys(counts.tag).sort((a, b) => counts.tag[b] - counts.tag[a] || a.localeCompare(b)).slice(0, 14);
 const platOrder = PLATFORMS.filter(p => p !== 'Any').concat('Any');
+
+// Fonts are embedded so the page (and the offline copy) makes no outside requests.
+const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'src', 'fonts', f)).toString('base64');
+const fontFace = `@font-face{font-family:"Geist";src:url(${font('geist.woff2')}) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Pixel";src:url(${font('geist-pixel.woff2')}) format("woff2");font-display:swap}
+`;
 
 // Browser bundle: render.js without `export`, then the app.
 const js = read('render.js').replace(/^export /gm, '') + '\n' + read('app.js');
@@ -47,17 +51,17 @@ const updated = new Date(generated).toLocaleDateString('en-GB', { day: 'numeric'
 const hasHealth = tools.some(t => t.gh);
 
 const fill = {
-  CSS: read('styles.css'),
+  CSS: fontFace + read('styles.css'),
   JS: js.replace(/<\/script/gi, '<\\/script'),
   DATA: dataJson,
   N: String(tools.length),
   REPO: R.esc(REPO),
   UPDATED: updated,
-  HEALTH_NOTE: hasHealth ? ' · GitHub stats refreshed daily' : '',
-  CARDS: tools.map(t => R.renderCard(t, { now })).join('\n'),
-  FACET_PLATFORM: R.renderFacetOptions('platform', platOrder, counts.platform, []),
-  FACET_CATEGORY: R.renderFacetOptions('category', CATEGORIES, counts.category, []),
-  FACET_TAG: R.renderFacetOptions('tag', topTags, counts.tag, []),
+  HEALTH_NOTE: hasHealth ? ' &nbsp; <span>GitHub stats refresh daily</span>' : '',
+  ROWS: tools.map(t => R.renderRow(t, { now })).join('\n'),
+  DETAIL: R.renderDetail(tools[0], { now }),
+  TABS: R.renderTabs(CATEGORIES, catCounts, tools.length, ''),
+  PLATS: R.renderPlatforms(platOrder, platCounts, []),
 };
 const html = read('template.html').replace(/\{\{(\w+)\}\}/g, (m, k) => (k in fill ? fill[k] : m));
 

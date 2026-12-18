@@ -1,15 +1,6 @@
 // Shared rendering: imported by the build (to pre-render HTML) and inlined into the page (for live filtering).
 // Pure string functions, no DOM access.
 
-export const CATEGORY_CLASS = {
-  'Acquisition': 'c-acq',
-  'Parsing & Viewing': 'c-parse',
-  'Analysis': 'c-anal',
-  'Decryption & Cracking': 'c-dec',
-  'Utilities': 'c-util',
-  'Online & Reference': 'c-ref',
-};
-
 export function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -26,70 +17,76 @@ export function ago(iso, now = Date.now()) {
   if (days < 2) return 'yesterday';
   if (days < 30) return `${days} days ago`;
   const months = Math.floor(days / 30.44);
-  if (months < 12) return `${months} mo ago`;
+  if (months < 12) return `${months} month${months > 1 ? 's' : ''} ago`;
   const years = Math.floor(days / 365.25);
-  return `${years} yr${years > 1 ? 's' : ''} ago`;
+  return `${years} year${years > 1 ? 's' : ''} ago`;
 }
 
 export const STALE_DAYS = 730;
-
 export function isStale(gh, now = Date.now()) {
   return !!(gh && gh.pushed && !gh.archived && (now - new Date(gh.pushed).getTime()) / 86400000 > STALE_DAYS);
 }
 
-function host(url) {
-  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
+export function shortUrl(url) {
+  try {
+    const u = new URL(url);
+    return (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/$/, '');
+  } catch { return url; }
 }
 
-const ICON_COPY = '<svg aria-hidden="true"><use href="#i-copy"/></svg>';
-const ICON_LINK = '<svg aria-hidden="true"><use href="#i-link"/></svg>';
-const ICON_EXT = '<svg class="ext" aria-hidden="true"><use href="#i-ext"/></svg>';
-const ICON_STAR = '<svg aria-hidden="true"><use href="#i-star"/></svg>';
-
-export function renderCard(t, { now = Date.now(), active = {} } = {}) {
+// One line in the tool list. It's a real link, so it works without JavaScript;
+// the script turns a plain click into "show details".
+export function renderRow(t, { now = Date.now(), selected = false } = {}) {
   const gh = t.gh;
-  const cat = CATEGORY_CLASS[t.category] || '';
-  const meta = [];
-  if (gh && !gh.missing) {
-    if (gh.archived) meta.push('<span class="badge badge-archived" title="The author has archived this repository. It is read-only and no longer maintained.">Archived</span>');
-    else if (isStale(gh, now)) meta.push(`<span class="badge badge-stale" title="No commits for over two years">No updates in 2+ yrs</span>`);
-    meta.push(`<span class="m" title="GitHub stars">${ICON_STAR}${fmtStars(gh.stars)}</span>`);
-    if (gh.pushed) meta.push(`<span class="m" title="Last commit ${esc(gh.pushed.slice(0, 10))}">Updated ${ago(gh.pushed, now)}</span>`);
-    if (gh.release) meta.push(`<span class="m" title="Latest release, ${esc(gh.release.date.slice(0, 10))}">${esc(gh.release.tag)}</span>`);
-    if (gh.license) meta.push(`<span class="m" title="Licence">${esc(gh.license)}</span>`);
-  } else {
-    meta.push(`<span class="m">${esc(host(t.url))}</span>`);
-  }
-
-  const plats = t.platforms.map(p =>
-    `<button type="button" class="chip chip-plat${active.platform && active.platform.includes(p) ? ' on' : ''}" data-f="platform" data-v="${esc(p)}">${esc(p)}</button>`).join('');
-  const tags = t.tags.map(g =>
-    `<button type="button" class="chip chip-tag${active.tag && active.tag.includes(g) ? ' on' : ''}" data-f="tag" data-v="${esc(g)}">${esc(g)}</button>`).join('');
-
-  return `<li class="card" id="t-${esc(t.id)}" data-id="${esc(t.id)}">
-  <div class="card-head">
-    <h3 class="card-title"><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.name)}${ICON_EXT}</a></h3>
-    <button type="button" class="cat ${cat}" data-f="category" data-v="${esc(t.category)}">${esc(t.category)}</button>
-    <div class="card-actions">
-      <button type="button" class="icon-btn" data-act="copy" data-url="${esc(t.url)}" aria-label="Copy link to ${esc(t.name)}" title="Copy tool URL">${ICON_COPY}</button>
-      <a class="icon-btn" href="#t-${esc(t.id)}" aria-label="Permalink to ${esc(t.name)} on this page" title="Link to this entry">${ICON_LINK}</a>
-    </div>
-  </div>
-  <p class="desc">${esc(t.description)}</p>
-  <div class="card-foot">
-    <div class="chips">${plats}${tags}</div>
-    <div class="meta">${meta.join('')}</div>
-  </div>
-</li>`;
+  let stat = '<span class="dim">–</span>';
+  if (gh && gh.archived) stat = '<span class="flag flag-red">Archived</span>';
+  else if (isStale(gh, now)) stat = `<span class="stale" title="No commits for over two years">${fmtStars(gh.stars)}</span>`;
+  else if (gh) stat = fmtStars(gh.stars);
+  return `<li><a class="row${selected ? ' sel' : ''}" id="t-${esc(t.id)}" data-id="${esc(t.id)}" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">
+<span class="r-name">${esc(t.name)}</span><span class="r-desc">${esc(t.description)}</span>
+<span class="r-plat">${esc(t.platforms.join(', '))}</span><span class="r-stat">${stat}</span></a></li>`;
 }
 
-export function renderFacetOptions(group, values, counts, selected) {
-  return values.map(v => {
-    const n = counts[v] || 0;
-    const on = selected.includes(v);
-    const id = `f-${group}-${v.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-    return `<li><label class="opt${n === 0 && !on ? ' zero' : ''}" for="${esc(id)}">
-      <input type="checkbox" id="${esc(id)}" data-f="${group}" value="${esc(v)}"${on ? ' checked' : ''}>
-      <span class="opt-label">${esc(v)}</span><span class="opt-n">${n}</span></label></li>`;
+// The details panel (right side on desktop, under the row on phones).
+export function renderDetail(t, { now = Date.now(), active = {} } = {}) {
+  if (!t) return '<p class="det-empty">Select a tool to see its details.</p>';
+  const gh = t.gh;
+  let status = '';
+  if (gh && gh.archived) status = '<p class="note note-red">The author has archived this repository. It still works, but it no longer gets updates or fixes.</p>';
+  else if (isStale(gh, now)) status = `<p class="note note-amber">No commits since ${esc(new Date(gh.pushed).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }))}. Check that it still works with current data.</p>`;
+
+  const stats = gh ? `<dl class="stats">
+  <div><dt>Stars</dt><dd>${fmtStars(gh.stars)}</dd></div>
+  <div><dt>Last commit</dt><dd>${gh.pushed ? ago(gh.pushed, now) : '–'}</dd></div>
+  <div><dt>Latest release</dt><dd>${gh.release ? esc(gh.release.tag) : '–'}</dd></div>
+  <div><dt>Licence</dt><dd>${gh.license ? esc(gh.license) : '–'}</dd></div>
+</dl>` : '';
+
+  const chip = (f, v, cls) => `<button type="button" class="chip ${cls}${(active[f] || []).includes(v) ? ' on' : ''}" data-f="${f}" data-v="${esc(v)}" title="Show only ${esc(v)} tools">${esc(v)}</button>`;
+  return `<article class="det" data-id="${esc(t.id)}">
+  <p class="det-cat"><button type="button" class="link" data-f="category" data-v="${esc(t.category)}">${esc(t.category)}</button></p>
+  <h2 class="det-name">${esc(t.name)}</h2>
+  <p class="det-desc">${esc(t.description)}</p>
+  ${status}
+  <div class="det-actions">
+    <a class="btn btn-primary" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Open tool<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+    <button type="button" class="btn" data-act="copy" data-url="${esc(t.url)}">Copy URL</button>
+    <a class="btn btn-icon" href="#t-${esc(t.id)}" data-act="permalink" title="Copy a link to this entry on D4 URL Hub" aria-label="Copy a link to ${esc(t.name)} on D4 URL Hub"><svg aria-hidden="true"><use href="#i-link"/></svg></a>
+  </div>
+  <p class="det-url">${esc(shortUrl(t.url))}</p>
+  ${stats}
+  <div class="chips">${t.platforms.map(p => chip('platform', p, 'chip-plat')).join('')}${t.tags.map(g => chip('tag', g, 'chip-tag')).join('')}</div>
+</article>`;
+}
+
+export function renderTabs(categories, counts, total, selected) {
+  const tab = (v, label, n) => `<button type="button" class="tab${selected === v ? ' on' : ''}" data-cat="${esc(v)}" aria-pressed="${selected === v}"${n === 0 && selected !== v ? ' disabled' : ''}>${esc(label)}<span>${n}</span></button>`;
+  return tab('', 'All', total) + categories.map(c => tab(c, c, counts[c] || 0)).join('');
+}
+
+export function renderPlatforms(platforms, counts, selected) {
+  return platforms.map(p => {
+    const on = selected.includes(p);
+    return `<button type="button" class="plat${on ? ' on' : ''}" data-plat="${esc(p)}" aria-pressed="${on}"${!counts[p] && !on ? ' disabled' : ''}>${esc(p)}</button>`;
   }).join('');
 }
