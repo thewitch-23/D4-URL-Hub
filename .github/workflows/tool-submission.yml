@@ -20,7 +20,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ISSUE: ${{ github.event.issue.number }}
-      RESULT_FILE: ${{ runner.temp }}/result.md
+        RESULT_FILE: /tmp/d4-result.md
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
