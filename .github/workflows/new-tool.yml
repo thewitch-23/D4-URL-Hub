@@ -1,0 +1,66 @@
+name: Suggest a tool
+description: Suggest a DFIR tool, script or resource for D4 URL Hub.
+title: "Add tool: "
+labels: ["tool-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a tool! The maintainer reviews every submission before it goes live.
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+      placeholder: e.g. iLEAPP
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      description: GitHub repo or the tool's official page.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two sentences on what it does.
+    validations:
+      required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Platforms
+      description: Where does the evidence come from? Tick all that apply.
+      options:
+        - label: Windows
+        - label: macOS
+        - label: Linux
+        - label: iOS
+        - label: Android
+        - label: Cloud
+        - label: Web
+        - label: Other devices
+        - label: Any
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: What does the tool mainly do?
+      options:
+        - Acquisition
+        - Parsing & Viewing
+        - Analysis
+        - Decryption & Cracking
+        - Utilities
+        - Online & Reference
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (optional)
+      description: Apps or artifacts it handles, separated by commas.
+      placeholder: WhatsApp, SQLite
