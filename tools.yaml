@@ -89,7 +89,7 @@
   tags: [Archives, Metadata]
 
 - name: Arsenic Mobile Triage Tool
-  url: https://northloopconsulting.com/products
+  url: https://northloopconsulting.com/store/ols/all
   description: Arsenic was built for investigators that need quick results for basic investigative questions with features that were chosen based on a lot of on-scene forensic work. The release includes iOS extraction and processing tools with speed driving the design.
   platforms: [iOS]
   category: Acquisition
@@ -115,13 +115,6 @@
   platforms: [Any]
   category: Utilities
   tags: [File signatures]
-
-- name: AutoMacTC
-  url: https://github.com/CrowdStrike/automactc
-  description: "This is a modular forensic triage collection framework designed to access various forensic artifacts on macOS, parse them, and present them in formats viable for analysis. The output may provide valuable insights for incident response in a macOS environment. Automactc can be run against a live system or dead disk (as a mounted volume.)"
-  platforms: [macOS]
-  category: Acquisition
-  tags: [Triage]
 
 - name: Avilla Forensics
   url: https://github.com/AvillaDaniel/AvillaForensics
@@ -402,7 +395,7 @@
   tags: [Metadata, EXIF]
 
 - name: Fetch
-  url: https://fetch-5-0.streamlit.app/
+  url: https://fetch-6-0.streamlit.app/
   description: A web-based tool for investigators to generate maps and work with geo-location data.
   platforms: [Any]
   category: Online & Reference
@@ -512,29 +505,15 @@
   category: Parsing & Viewing
   tags: [Health]
 
-- name: HexEdit
-  url: https://www.mitec.cz/hex.html
-  description: HexEdit is powerful hexadecimal editor.
+- name: ImHex
+  url: https://github.com/werwolv/imhex
+  description: ImHex is powerful hexadecimal editor.
   platforms: [Any]
   category: Utilities
   tags: [Hex editor]
 
-- name: Hexordia Evanole
-  url: https://www.hexordia.com/evanolece
-  description: Evanole Community Edition acquires and parses real-time system traffic from iOS devices.
-  platforms: [iOS]
-  category: Acquisition
-  tags: [Network, Live response]
-
-- name: Hexordia Sysdiagnose Log Toolkit
-  url: https://www.hexordia.com/sysdiagnoselogtoolkitdownload
-  description: Free toolkit to manage and export logs from an iOS device.
-  platforms: [iOS]
-  category: Acquisition
-  tags: [Sysdiagnose, Logs]
-
-- name: Hexordia SysLog Monitoring Tool
-  url: https://www.hexordia.com/hexordia-syslog-monitoring-tool
+- name: Hexordia SysLog Monitoring Tool - Evanole CE
+  url: https://learn.hexordia.com/products
   description: Free tool to monitor Syslogs on iOS devices in real time.
   platforms: [iOS]
   category: Acquisition
@@ -1045,7 +1024,7 @@
   tags: [SQLite]
 
 - name: SRUM-DUMP
-  url: https://github.com/MarkBaggett/srum-dump/tree/version3
+  url: https://github.com/MarkBaggett/srum-dump
   description: "SRUM-DUMP extracts data from the System Resource Utilization Management (SRUM) database and generates an Excel spreadsheet. This tool is invaluable for forensic investigations, as SRUM maintains records of applications that have run on a system within the last 30 days."
   platforms: [Windows]
   category: Parsing & Viewing
@@ -1275,7 +1254,7 @@
   tags: [Windows Search, ESE]
 
 - name: WriteBlocking Validation Utility
-  url: https://wiebetech.com/software/writeblocking-validation-utility/
+  url: https://www.forensicsoft.com/news/validate-your-own-write-blockers
   description: The WriteBlocking Validation Utility provides an easy-to-use method to determine if a hardware writeblocker blocks low-level hard drive commands.
   platforms: [Any]
   category: Utilities
