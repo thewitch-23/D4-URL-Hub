@@ -1311,12 +1311,12 @@
 
 - name: Hayabusa
   url: https://github.com/Yamato-Security/hayabusa
-  description: Hayabusa (隼) is a sigma-based threat hunting and fast forensics timeline generator for Windows event logs.
+  description: "Hayabusa (隼) is a sigma-based threat hunting and fast forensics timeline generator for Windows event logs."
   platforms: [Windows]
   category: Analysis
   tags: [Windows, Event Logs]
   
-  - name: Hayabusa-GUI
+  - name: "Hayabusa-GUI"
   url: https://github.com/AhmadAnasweh/Hayabusa-GUI
   description: "Unofficial Windows investigation front end for Hayabusa: from EVTX logs to a finished attack timeline. Local web app, Kibana-style search, eight timeline templates, Word / HTML export."
   platforms: [Windows]
