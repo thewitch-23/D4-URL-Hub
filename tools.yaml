@@ -465,7 +465,7 @@
 
 - name: GLEAPP
   url: https://github.com/abrignoni/GLEAPP
-  description: Graphics, Logs, Examination, Automated Processing, Parsing: image and video forensic triage toolkit
+  description: "Graphics, Logs, Examination, Automated Processing, Parsing: image and video forensic triage toolkit."
   platforms: [Cloud]
   category: Parsing & Viewing
   tags: [LEAPP]
