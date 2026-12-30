@@ -463,6 +463,13 @@
   category: Acquisition
   tags: [Google Workspace]
 
+- name: GLEAPP
+  url: https://github.com/abrignoni/GLEAPP
+  description: Graphics, Logs, Examination, Automated Processing, Parsing: image and video forensic triage toolkit
+  platforms: [Cloud]
+  category: Parsing & Viewing
+  tags: [LEAPP]
+
 - name: Gmail URL Decoder
   url: https://github.com/ArsenalRecon/GmailURLDecoder
   description: "Gmail URL Decoder is an Open Source Python tool that can be used against plaintext or arbitrary raw data files in order to find, extract, and decode information from Gmail URLs related to both the new and legacy Gmail interfaces"
