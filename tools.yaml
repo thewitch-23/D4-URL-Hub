@@ -1290,7 +1290,35 @@
 
 - name: ZAPiXWEB
   url: https://github.com/kraftdenker/ZAPiXWEB
-  description: "A script that extracts through Whatsapp WEB data records. This live acquisition technique allows automated extraction of messages, attachments, contacts, and account data from WhatsApp Web sessions opened in web browsers, even if in a disconnected computer."
+  description: A script that extracts through Whatsapp WEB data records. This live acquisition technique allows automated extraction of messages, attachments, contacts, and account data from WhatsApp Web sessions opened in web browsers, even if in a disconnected computer.
   platforms: [Web]
   category: Acquisition
   tags: [WhatsApp, Live response]
+
+- name: Laelaps
+  url: https://epicyonsolution.com/software
+  description: ATM malware forensic analyzer for Ploutus-family jackpotting investigations. Mounts forensic images, runs seven artifact parsers in sequence, and produces a correlated attack timeline—without manual tool orchestration.
+  platforms: [Windows]
+  category: Parsing & Viewing
+  tags: [Registry, NTFS, Malware]
+
+- name: Android Trash Panda
+  url: https://epicyonsolution.com/software
+  description: Deleted file recovery from Android trash databases. Surfaces deletion metadata, EXIF data, and GPS coordinates from Samsung Gallery, Google Photos, and generic Android trash stores—without installation on the device or the examiner's workstation.
+  platforms: [Android]
+  category: Analysis
+  tags: [Android]
+
+- name: Hayabusa
+  url: https://github.com/Yamato-Security/hayabusa
+  description: Hayabusa (隼) is a sigma-based threat hunting and fast forensics timeline generator for Windows event logs.
+  platforms: [Windows]
+  category: Analysis
+  tags: [Windows, Event Logs]
+  
+  - name: Hayabusa-GUI
+  url: https://github.com/AhmadAnasweh/Hayabusa-GUI
+  description: "Unofficial Windows investigation front end for Hayabusa: from EVTX logs to a finished attack timeline. Local web app, Kibana-style search, eight timeline templates, Word / HTML export."
+  platforms: [Windows]
+  category: Utilities
+  tags: [Windows, Event Logs]
