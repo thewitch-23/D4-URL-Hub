@@ -90,7 +90,8 @@
     const anything = state.q || state.category || state.platform.length || state.tag.length || state.hideArchived;
     $('#active').innerHTML = pills.join('') + (anything ? '<button type="button" class="link" data-act="clear">Clear all</button>' : '');
     $('#hide-archived').checked = state.hideArchived;
-    $('#sort').value = state.sort;
+    $('#sort').value = state.sort === 'name' ? 'relevance' : state.sort;
+    $('#sort-default').textContent = state.q ? 'Best match' : 'A–Z';
     if (state.open) fillFly();
     syncUrl();
     if (opts.reveal) reveal();
@@ -208,6 +209,7 @@
     if (row) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let the browser open it
       e.preventDefault();
+      if (String(window.getSelection())) return; // the user was selecting text, not opening the tool
       openFly(row.dataset.id);
       return;
     }

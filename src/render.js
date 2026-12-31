@@ -43,11 +43,12 @@ export function shortUrl(url) {
 // the script turns a plain click into "show details".
 export function renderRow(t, { now = Date.now(), selected = false } = {}) {
   const gh = t.gh;
+  // Stars, plus a visible word when the repo is archived or inactive (not just a colour or tooltip).
   let stat = '<span class="dim">–</span>';
-  if (gh && gh.archived) stat = '<span class="flag flag-red">Archived</span>';
-  else if (isStale(gh, now)) stat = `<span class="stale" title="No commits for over two years">${fmtStars(gh.stars)}</span>`;
+  if (gh && gh.archived) stat = `${fmtStars(gh.stars)}<span class="flag flag-red">Archived</span>`;
+  else if (isStale(gh, now)) stat = `${fmtStars(gh.stars)}<span class="flag flag-amber" title="No commits for over two years">Inactive</span>`;
   else if (gh) stat = fmtStars(gh.stars);
-  return `<li><a class="row ${CAT_CLASS[t.category] || ''}${selected ? ' sel' : ''}" id="t-${esc(t.id)}" data-id="${esc(t.id)}" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">
+  return `<li><a class="row ${CAT_CLASS[t.category] || ''}${selected ? ' sel' : ''}" id="t-${esc(t.id)}" data-id="${esc(t.id)}" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" draggable="false">
 <span class="r-name">${esc(t.name)}</span><span class="r-desc">${esc(t.description)}</span>
 <span class="r-cat">${esc(t.category)}</span><span class="r-plat">${esc(t.platforms.join(', '))}</span><span class="r-stat">${stat}</span></a></li>`;
 }
@@ -76,7 +77,7 @@ export function renderDetail(t, { now = Date.now(), active = {} } = {}) {
   <div class="det-actions">
     <a class="btn btn-primary" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Open tool<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
     <button type="button" class="btn" data-act="copy" data-url="${esc(t.url)}">Copy URL</button>
-    <a class="btn btn-icon" href="#t-${esc(t.id)}" data-act="permalink" title="Copy a link to this entry on D4 URL Hub" aria-label="Copy a link to ${esc(t.name)} on D4 URL Hub"><svg aria-hidden="true"><use href="#i-link"/></svg></a>
+    <a class="btn" href="#t-${esc(t.id)}" data-act="permalink" title="Copy a link to this entry on D4 URL Hub">Share</a>
   </div>
   <p class="det-url">${esc(shortUrl(t.url))}</p>
   ${stats}

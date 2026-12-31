@@ -16,7 +16,6 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-ext" viewBox="0 0 16 16"><path d="M5 3.5h7.5V11M12.5 3.5l-9 9"/></symbol>
-<symbol id="i-link" viewBox="0 0 16 16"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2l-.9.9M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l.9-.9"/></symbol>
 <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.75 3.75"/></symbol>
 </svg>
 <a class="skip" href="#list">Skip to tools</a>
@@ -24,6 +23,8 @@
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="./" aria-label="D4 URL Hub home"><img src="favicon.ico" width="28" height="28" alt=""><span>URL Hub</span></a>
+    <h1 class="sr">D4 URL Hub</h1>
+    <p class="tagline">A curated list of DFIR tools, scripts and resources</p>
     <nav class="top-nav" aria-label="Site">
       <a href="{{REPO}}/issues/new?template=new-tool.yml" target="_blank" rel="noopener">Suggest a tool</a>
       <details class="menu" id="dl-menu">
@@ -42,11 +43,6 @@
     </nav>
   </div>
 </header>
-
-<section class="intro wrap">
-  <h1>D4 URL Hub</h1>
-  <p>A curated list of DFIR tools, scripts and resources. <span class="dim">{{N}} tools, updated {{UPDATED}}.</span></p>
-</section>
 
 <div class="bar">
   <div class="wrap">
@@ -68,8 +64,7 @@
       <label class="toggle"><input type="checkbox" id="hide-archived"><span>Hide archived</span></label>
       <label class="sort"><span class="sr">Sort by</span>
         <select id="sort">
-          <option value="relevance">Best match</option>
-          <option value="name">Name</option>
+          <option value="relevance" id="sort-default">A–Z</option>
           <option value="updated">Recently updated</option>
           <option value="stars">Most stars</option>
         </select>
@@ -109,7 +104,7 @@
 
 <footer class="foot wrap">
   <p>An unofficial, personal project maintained in spare time. Being listed isn't an endorsement. Validate any tool before using it on evidence.</p>
-  <p class="dim"><a href="{{REPO}}">Source on GitHub</a> &nbsp; <a href="tools.json">tools.json</a> &nbsp; <a href="tools.csv">tools.csv</a>{{HEALTH_NOTE}}</p>
+  <p class="dim">Updated {{UPDATED}} &nbsp; <a href="{{REPO}}">Source on GitHub</a> &nbsp; <a href="tools.json">tools.json</a> &nbsp; <a href="tools.csv">tools.csv</a>{{HEALTH_NOTE}}</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
