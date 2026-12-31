@@ -1311,7 +1311,7 @@
 
 - name: Ibex
   url: https://github.com/initz3r0/ibex
-  description: "A cross-platform tool designed for decrypting and extracting iOS backups.."
+  description: "A cross-platform tool designed for decrypting and extracting iOS backups."
   platforms: [iOS]
   category: Parsing & Viewing
   tags: [iOS, Mobile]
